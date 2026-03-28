@@ -1,0 +1,50 @@
+﻿@using Maintra.Areas.Provider.Controllers
+@using Maintra
+@model IEnumerable<Quote>
+
+<div class="container">
+
+    @section Scripts{
+        <partial name="_NotificationPartial" />
+    }
+
+    <div class="card">
+        <h5 class="card-header">Quotes</h5>
+
+        <div class="table-responsive text-nowrap">
+            <table class="table">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>RequestID</th>
+                        <th>UserID</th>
+                        <th>UserName</th>
+                        <th>Price</th>
+                        <th>Eta</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody class="table-border-bottom-0">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <th scope="row">@item.Id</th>
+                            <td>@item.RequestId</td>
+                            <td>@item.Request.ApplicationUserId</td>
+                            <td>@item.Request.ApplicationUser.FullName</td>
+                            <td>@item.Price</td>
+                            <td>@item.Eta</td>
+                            <td>@item.quoteStatuse</td>
+
+                            <td>
+                                <a href="/Provider/ProviderCoverageArea/Delete/@item.Id" type="button" class="btn btn-danger btn-delete">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

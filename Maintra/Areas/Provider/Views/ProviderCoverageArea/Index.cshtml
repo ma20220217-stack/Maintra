@@ -1,0 +1,45 @@
+﻿@using Maintra.Areas.Provider.Controllers
+@using Maintra
+@model IEnumerable<ProviderCoverageArea>
+
+<div class="container">
+
+    @section Scripts{
+        <partial name="_NotificationPartial" />
+    }
+
+    <div class="card">
+        <h5 class="card-header">Provider Coverage Areas</h5>
+
+        <a href="/Provider/ProviderCoverageArea/Create" class="btn btn-success">Create New</a>
+
+        <div class="table-responsive text-nowrap">
+            <table class="table">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Area</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody class="table-border-bottom-0">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <th scope="row">@item.Id</th>
+                            <td>@item.CoverageArea.Name</td>
+                            <td>@item.CreatedAt</td>
+
+                            <td>
+                                <a href="/Provider/ProviderCoverageArea/Edit/@item.Id" type="button" class="btn btn-warning">Edit</a>
+                                <a href="/Provider/ProviderCoverageArea/Delete/@item.Id" type="button" class="btn btn-danger btn-delete">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

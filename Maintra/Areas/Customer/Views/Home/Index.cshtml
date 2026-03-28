@@ -1,0 +1,737 @@
+﻿
+   
+    <title>@ViewData["Title"] Maintra</title>
+    <meta name="viewport" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+
+<main class="container-fluid p-0">
+
+    <!-- hero -->
+    <section id="home" class="position-relative overflow-hidden bg-white py-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+            
+                <!-- Left Content -->
+                <div class="col-lg-6 order-lg-1 order-2">
+                    <h1 class="display-4 fw-bold mb-4" style="font-family: 'Poppins', sans-serif;">
+                        Connect with Egypt's Top Facility Management Companies
+                    </h1>
+                    <p class="fs-5 text-muted mb-5" style="font-family: 'Poppins', sans-serif;">
+                        Request services, compare offers, and get professional maintenance delivered to your doorstep.
+                        Maintra simplifies facility management with ease and efficiency.
+                    </p>
+
+                    <!-- Email Input Form -->
+                    <form asp-controller="Request" asp-action="Create" method="post" class="d-flex flex-column flex-sm-row mb-4 gap-3">
+                        <input type="email" class="form-control p-3" placeholder="Enter your email" required
+                               style="font-family: 'Poppins', sans-serif;" />
+                        <button type="submit"
+                                class="btn btn-gradient rounded-3 px-4 py-3 text-white shadow-lg"
+                                style="font-family: 'Poppins', sans-serif; font-weight: 600;">
+                            Request Now
+                        </button>
+                    </form>
+
+                    <!-- Stats Badge -->
+                    <div class="d-inline-flex align-items-center bg-light text-dark rounded-3 gap-3 px-4 py-3 shadow-sm">
+                        <div class="d-flex">
+                            <div class="circle-gradient-primary me-n2"></div>
+                            <div class="circle-gradient-cyan me-n2"></div>
+                            <div class="circle-gradient-teal"></div>
+                        </div>
+                        <span style="font-family: 'Poppins', sans-serif;">
+                            Over <strong class="text-primary-custom">1000+</strong> requests completed
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Image -->
+                <div class="col-lg-6 order-lg-2 position-relative order-1">
+                    <div class="position-relative">
+                        <!-- Main Hero Image -->
+                        <div class="position-relative z-1">
+                            <img src="~/hero.png" alt="Maintra Facility Management App"
+                                 class="img-fluid hero-image shadow-lg" />
+                        </div>
+
+                        <!-- Floating Badge - 24H Service -->
+                        <div class="badge-floating bg-warning text-dark position-absolute rounded-3 start-0 top-0 px-4 py-3 shadow-lg"
+                             style="z-index: 2;">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="fs-3">⚡</div>
+                                <div style="font-family: 'Poppins', sans-serif;">
+                                    <div class="fw-bold fs-5">24 H</div>
+                                    <div class="small opacity-75">Fast Service</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge - Testimonial -->
+                        <div class="badge-floating position-absolute rounded-3 bottom-0 end-0 px-4 py-3 text-white shadow-lg"
+                             style="background: linear-gradient(135deg, #1D5D9A, #0A1F34); max-width: 250px; z-index: 3;">
+                            <div class="d-flex align-items-start mb-2 gap-2">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center bg-white bg-opacity-25"
+                                     style="width:40px; height:40px;">
+                                    ✓
+                                </div>
+                                <p class="mb-0" style="font-family: 'Poppins', sans-serif;">
+                                    Reliable, efficient, and cost-effective solutions
+                                </p>
+                            </div>
+                            <div class="text-warning d-flex align-items-center gap-1">
+                                <span>★★★★★</span>
+                                <span class="text-white-50 small ms-2" style="font-family: 'Poppins', sans-serif;">4.8/5</span>
+                            </div>
+                        </div>
+
+                        <!-- Decorative Gradient Circles -->
+                        <div class="decor-circle end-0 top-0"></div>
+                        <div class="decor-circle bottom-0 start-0"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Stats -->
+    <section class="bg-gradient-primary py-5 text-white">
+        <div class="d-flex justify-content-between align-items-center container">
+            <p class="lead">Our mission is to connect clients with reliable facility management solutions across Egypt.</p>
+            <div class="d-flex gap-4">
+                <div class="rounded-circle border-warning border p-4 text-center">1K+<br />Requests</div>
+                <div class="rounded-circle border-warning border p-4 text-center">500+<br />Companies</div>
+                <div class="rounded-circle border-warning border p-4 text-center">95%<br />Satisfaction</div>
+            </div>
+        </div>
+    </section>
+    <!-- Featured Companies -->
+    <section id="companies" class="bg-light py-5">
+        <div class="container text-center">
+            <h2 class="mb-3" style="font-family: 'Poppins', sans-serif;">Featured Companies</h2>
+            <p class="text-muted mb-5" style="font-family: 'Poppins', sans-serif;">
+                Connect with verified, top-rated facility management companies across Egypt
+            </p>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            
+                <!-- Elite Facilities Egypt -->
+                <div class="col">
+                    <div class="card h-100 card-hover p-4 shadow-sm">
+                        <!-- Icon + Tier -->
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="provider-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <span class="badge tier-gold">Gold</span>
+                        </div>
+                        <h5 class="fw-bold mb-2">Elite Facilities Egypt</h5>
+                        <div class="d-flex align-items-center mb-2 gap-2">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <span>4.9</span>
+                            <small class="text-muted">(234 reviews)</small>
+                        </div>
+                        <div class="d-flex align-items-center text-muted mb-2 gap-2">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Cairo</span>
+                        </div>
+                        <p class="text-muted small mb-3">Premium facility management with 15+ years experience</p>
+                        <div class="d-flex mb-3 flex-wrap gap-2">
+                            <span class="badge specialty-badge">HVAC</span>
+                            <span class="badge specialty-badge">Electrical</span>
+                            <span class="badge specialty-badge">Plumbing</span>
+                        </div>
+                        <a asp-controller="Provider" asp-action="Profile"
+                               class="btn btn-gradient w-100 rounded-3 text-white shadow-lg">
+                            View Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ProMaint Solutions -->
+                <div class="col">
+                    <div class="card h-100 card-hover p-4 shadow-sm">
+                        <!-- Icon + Tier -->
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="provider-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <span class="badge tier-silver">Silver</span>
+                        </div>
+                        <h5 class="fw-bold mb-2">ProMaint Solutions</h5>
+                        <div class="d-flex align-items-center mb-2 gap-2">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <span>4.7</span>
+                            <small class="text-muted">(189 reviews)</small>
+                        </div>
+                        <div class="d-flex align-items-center text-muted mb-2 gap-2">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Alexandria</span>
+                        </div>
+                        <p class="text-muted small mb-3">Professional maintenance services for commercial properties</p>
+                        <div class="d-flex mb-3 flex-wrap gap-2">
+                            <span class="badge specialty-badge">Cleaning</span>
+                            <span class="badge specialty-badge">Maintenance</span>
+                            <span class="badge specialty-badge">Security</span>
+                        </div>
+                        <a asp-controller="Provider" asp-action="Profile"
+                               class="btn btn-gradient w-100 rounded-3 text-white shadow-lg">
+                            View Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- FastFix Services -->
+                <div class="col">
+                    <div class="card h-100 card-hover p-4 shadow-sm">
+                        <!-- Icon + Tier -->
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="provider-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <span class="badge tier-gold">Gold</span>
+                        </div>
+                        <h5 class="fw-bold mb-2">FastFix Services</h5>
+                        <div class="d-flex align-items-center mb-2 gap-2">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <span>4.8</span>
+                            <small class="text-muted">(312 reviews)</small>
+                        </div>
+                        <div class="d-flex align-items-center text-muted mb-2 gap-2">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Giza</span>
+                        </div>
+                        <p class="text-muted small mb-3">Quick response team for urgent facility issues</p>
+                        <div class="d-flex mb-3 flex-wrap gap-2">
+                            <span class="badge specialty-badge">Emergency</span>
+                            <span class="badge specialty-badge">Repairs</span>
+                            <span class="badge specialty-badge">Installation</span>
+                        </div>
+                        <a asp-controller="Provider" asp-action="Profile"
+                               class="btn btn-gradient w-100 rounded-3 text-white shadow-lg">
+                            View Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- BuildCare Management -->
+                <div class="col">
+                    <div class="card h-100 card-hover p-4 shadow-sm">
+                        <!-- Icon + Tier -->
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="provider-icon">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <span class="badge tier-bronze">Bronze</span>
+                        </div>
+                        <h5 class="fw-bold mb-2">BuildCare Management</h5>
+                        <div class="d-flex align-items-center mb-2 gap-2">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <span>4.6</span>
+                            <small class="text-muted">(156 reviews)</small>
+                        </div>
+                        <div class="d-flex align-items-center text-muted mb-2 gap-2">
+                            <i class="bi bi-geo-alt"></i>
+                            <span>Cairo</span>
+                        </div>
+                        <p class="text-muted small mb-3">Reliable building maintenance and care services</p>
+                        <div class="d-flex mb-3 flex-wrap gap-2">
+                            <span class="badge specialty-badge">Painting</span>
+                            <span class="badge specialty-badge">Carpentry</span>
+                            <span class="badge specialty-badge">General Maintenance</span>
+                        </div>
+                        <a asp-controller="Provider" asp-action="Profile"
+                               class="btn btn-gradient w-100 rounded-3 text-white shadow-lg">
+                            View Profile
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- How It Works -->
+    <section id="how-it-works" class="bg-white py-5">
+        <div class="container">
+            <div class="mb-4 text-center">
+                <h2 class="fs-5 fw-light mb-2" style="font-family: 'Poppins', sans-serif;">How It Works</h2>
+                <p class="text-muted small fw-light" style="font-family: 'Poppins', sans-serif;">
+                    Simple, transparent process from request to completion
+                </p>
+            </div>
+
+            <!-- Steps -->
+            <div class="row g-4 text-center">
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-person-plus"></i>
+                            <span class="step-number">1</span>
+                        </div>
+                        <h6 class="fw-light mb-1">Register/Login</h6>
+                        <p class="text-muted small fw-light">Create your account or sign in to get started</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-clipboard-check"></i>
+                            <span class="step-number">2</span>
+                        </div>
+                        <h6 class="fw-light mb-1">Create Service Request</h6>
+                        <p class="text-muted small fw-light">Describe your problem, add photos, location, and timing</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-building"></i>
+                            <span class="step-number">3</span>
+                        </div>
+                        <h6 class="fw-light mb-1">View Companies</h6>
+                        <p class="text-muted small fw-light">Browse available companies with ratings and preliminary prices</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-file-text"></i>
+                            <span class="step-number">4</span>
+                        </div>
+                        <h6 class="fw-light mb-1">Receive Offers</h6>
+                        <p class="text-muted small fw-light">Get detailed quotes with price, time, and appointment options</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-credit-card"></i>
+                            <span class="step-number">5</span>
+                        </div>
+                        <h6 class="fw-light mb-1">Select & Pay</h6>
+                        <p class="text-muted small fw-light">Choose the best offer and pay electronically or cash-on-completion</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-check-circle"></i>
+                            <span class="step-number">6</span>
+                        </div>
+                        <h6 class="fw-light mb-1">Service Completion</h6>
+                        <p class="text-muted small fw-light">Technician is dispatched and completes the work professionally</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="step-icon">
+                            <i class="bi bi-star-fill"></i>
+                            <span class="step-number">7</span>
+                        </div>
+                        <h6 class="fw-light mb-1">Rate & Review</h6>
+                        <p class="text-muted small fw-light">Share your experience and help others make informed decisions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Button -->
+            <div class="mt-4 text-center">
+                <a asp-controller="Request" asp-action="Create"
+                       class="btn btn-gradient rounded-3 px-4 py-2 text-white shadow-sm">
+                    Start Your First Request
+                </a>
+            </div>
+        </div>
+    </section>
+  
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-5"
+             style="background: linear-gradient(90deg, #1D5D9A0D, #0A1F340D);">
+        <div class="container">
+            <div class="mb-4 text-center">
+                <h2 class="fs-5 fw-light mb-2" style="font-family: 'Poppins', sans-serif;">What Our Clients Say</h2>
+                <p class="text-muted small fw-light" style="font-family: 'Poppins', sans-serif;">
+                    Join thousands of satisfied customers across Egypt
+                </p>
+
+                <!-- Metrics -->
+                <div class="d-flex justify-content-center mt-3 flex-wrap gap-4">
+                    <div class="text-center">
+                        <div class="fw-light small text-dark">4.8/5</div>
+                        <div class="d-flex justify-content-center gap-1">
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                        </div>
+                        <p class="text-muted small fw-light mt-1">Average Rating</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-light small text-dark">98%</div>
+                        <p class="text-muted small fw-light">Customer Satisfaction</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-light small text-dark">12K+</div>
+                        <p class="text-muted small fw-light">Reviews</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials Cards -->
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card testimonial-card h-100 position-relative p-3">
+                        <i class="bi bi-quote text-primary position-absolute end-0 top-0 opacity-25"></i>
+                        <div class="d-flex align-items-center mb-2 gap-2">
+                            <div class="avatar">AH</div>
+                            <div>
+                                <h6 class="fw-light mb-0">Ahmed Hassan</h6>
+                                <p class="text-muted small mb-0">Property Manager</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-2 gap-1">
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                        </div>
+                        <p class="text-muted small fw-light mb-2">
+                            Excellent platform! I found a reliable maintenance provider within hours. The comparison feature saved me time and money.
+                        </p>
+                        <p class="text-secondary small fw-light">Cairo</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card testimonial-card h-100 position-relative p-3">
+                        <i class="bi bi-quote text-primary position-absolute end-0 top-0 opacity-25"></i>
+                        <div class="d-flex align-items-center mb-2 gap-2">
+                            <div class="avatar">FE</div>
+                            <div>
+                                <h6 class="fw-light mb-0">Fatima El-Sayed</h6>
+                                <p class="text-muted small mb-0">Office Manager</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-2 gap-1">
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                        </div>
+                        <p class="text-muted small fw-light mb-2">
+                            The best facility management marketplace in Egypt. Quick responses, professional service, and transparent pricing.
+                        </p>
+                        <p class="text-secondary small fw-light">Alexandria</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card testimonial-card h-100 position-relative p-3">
+                        <i class="bi bi-quote text-primary position-absolute end-0 top-0 opacity-25"></i>
+                        <div class="d-flex align-items-center mb-2 gap-2">
+                            <div class="avatar">MA</div>
+                            <div>
+                                <h6 class="fw-light mb-0">Mohamed Ali</h6>
+                                <p class="text-muted small mb-0">Building Owner</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-2 gap-1">
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                        </div>
+                        <p class="text-muted small fw-light mb-2">
+                            Great service! The rating system helped me choose the right provider. The technician was professional and on time.
+                        </p>
+                        <p class="text-secondary small fw-light">Giza</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card testimonial-card h-100 position-relative p-3">
+                        <i class="bi bi-quote text-primary position-absolute end-0 top-0 opacity-25"></i>
+                        <div class="d-flex align-items-center mb-2 gap-2">
+                            <div class="avatar">SI</div>
+                            <div>
+                                <h6 class="fw-light mb-0">Sarah Ibrahim</h6>
+                                <p class="text-muted small mb-0">Facility Coordinator</p>
+                            </div>
+                        </div>
+                        <div class="d-flex mb-2 gap-1">
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                            <i class="bi bi-star-fill text-warning small"></i>
+                        </div>
+                        <p class="text-muted small fw-light mb-2">
+                            I love how easy it is to compare offers. The payment options are flexible, and customer support is always helpful.
+                        </p>
+                        <p class="text-secondary small fw-light">New Cairo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- KPIs -->
+    <section id="kpis" class="py-5 text-white"
+             style="background: linear-gradient(90deg, #1D5D9A, #0A1F34);">
+        <div class="container">
+            <div class="mb-3 text-center">
+                <h2 class="fs-6 fw-light mb-1" style="font-family: 'Poppins', sans-serif;">Key Performance Indicators</h2>
+                <p class="text-light small fw-light" style="font-family: 'Poppins', sans-serif;">
+                    Data-driven insights to measure platform success and growth
+                </p>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="row g-2">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card kpi-card h-100 p-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div class="kpi-icon"><i class="bi bi-graph-up"></i></div>
+                            <span class="trend-badge trend-up">+25%</span>
+                        </div>
+                        <h6 class="fw-light small mb-1 text-white">Request Volume (GMV)</h6>
+                        <p class="text-light fw-light small mb-1">Daily and monthly gross merchandise value</p>
+                        <div class="fw-light small">EGP 2.5M</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card kpi-card h-100 p-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div class="kpi-icon"><i class="bi bi-graph-up"></i></div>
+                            <span class="trend-badge trend-up">+5%</span>
+                        </div>
+                        <h6 class="fw-light small mb-1 text-white">Offer Acceptance Rate</h6>
+                        <p class="text-light fw-light small mb-1">Percentage of offers accepted by clients</p>
+                        <div class="fw-light small">68%</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card kpi-card h-100 p-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div class="kpi-icon"><i class="bi bi-graph-up"></i></div>
+                            <span class="trend-badge trend-down">-15%</span>
+                        </div>
+                        <h6 class="fw-light small mb-1 text-white">Avg Response Time</h6>
+                        <p class="text-light fw-light small mb-1">How quickly companies respond to requests</p>
+                        <div class="fw-light small">2.3 hrs</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card kpi-card h-100 p-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div class="kpi-icon"><i class="bi bi-graph-up"></i></div>
+                            <span class="trend-badge trend-up">+3%</span>
+                        </div>
+                        <h6 class="fw-light small mb-1 text-white">Completion Rate</h6>
+                        <p class="text-light fw-light small mb-1">Jobs successfully completed vs. initiated</p>
+                        <div class="fw-light small">92%</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card kpi-card h-100 p-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            
+                            <div class="kpi-icon"><i class="bi bi-graph-up"></i></div>
+
+                            <span class="trend-badge trend-up">+8%</span>
+                        </div>
+                        <h6 class="fw-light small mb-1 text-white">Customer Retention</h6>
+                        <p class="text-light fw-light small mb-1">Clients returning for additional services</p>
+                        <div class="fw-light small">74%</div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card kpi-card h-100 p-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div class="kpi-icon"><i class="bi bi-graph-up"></i></div>
+                            <span class="trend-badge trend-up">+0.2</span>
+                        </div>
+                        <h6 class="fw-light small mb-1 text-white">Average Rating</h6>
+                        <p class="text-light fw-light small mb-1">Overall platform customer satisfaction</p>
+                        <div class="fw-light small">4.8/5</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Metrics -->
+            <div class="row g-2 mt-3 text-center">
+                <div class="col-md-4">
+                    <div class="card bg-gradient rounded-3 p-2 text-white shadow-sm">
+                        <div class="fw-light small mb-1">15K+</div>
+                        <p class="text-light small fw-light">Monthly Active Users</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-gradient rounded-3 p-2 text-white shadow-sm">
+                        <div class="fw-light small mb-1">EGP 850K</div>
+                        <p class="text-light small fw-light">Avg Monthly Commission</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-gradient rounded-3 p-2 text-white shadow-sm">
+                        <div class="fw-light small mb-1">3.2x</div>
+                        <p class="text-light small fw-light">Year-over-Year Growth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Options -->
+    <section id="payments" class="bg-white py-5">
+        <div class="container">
+            <div class="mb-4 text-center">
+                <h2 class="fs-5 fw-light mb-2" style="font-family: 'Poppins', sans-serif;">Flexible Payment Options</h2>
+                <p class="text-muted small fw-light" style="font-family: 'Poppins', sans-serif;">
+                    Choose from multiple local and international payment gateways
+                </p>
+            </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card payment-card h-100 p-3 text-center">
+                        <div class="payment-icon"><i class="bi bi-credit-card"></i></div>
+                        <h6 class="fw-light mb-1">Fawry</h6>
+                        <p class="text-muted small fw-light">Pay through Fawry machines or online</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card payment-card h-100 p-3 text-center">
+                        <div class="payment-icon"><i class="bi bi-phone"></i></div>
+                        <h6 class="fw-light mb-1">Paymob</h6>
+                        <p class="text-muted small fw-light">Mobile wallet and card payments</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card payment-card h-100 p-3 text-center">
+                        <div class="payment-icon"><i class="bi bi-credit-card-2-front"></i></div>
+                        <h6 class="fw-light mb-1">PayTabs</h6>
+                        <p class="text-muted small fw-light">Secure online card processing</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="card payment-card h-100 p-3 text-center">
+                        <div class="payment-icon"><i class="bi bi-cash"></i></div>
+                        <h6 class="fw-light mb-1">Cash on Completion</h6>
+                        <p class="text-muted small fw-light">Pay after service is completed</p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- Secure Payments -->
+            <div class="card bg-gradient-custom rounded-3 d-flex align-items-center mt-4 flex-row gap-3 p-4 shadow-lg">
+                <div class="flex-shrink-0">
+                    <div class="secure-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                </div>
+                <div>
+                    <h6 class="fw-light mb-2" style="font-family: 'Poppins', sans-serif; color:#f1f1f1;">
+                        Secure & Encrypted Payments
+                    </h6>
+                    <p class="small fw-light mb-0" style="font-family: 'Poppins', sans-serif; color:#e5e5e5;">
+                        All transactions are protected with industry-standard encryption. Your payment information is never stored on our servers.
+                        We support in-app payments, web checkout, and cash-at-door options for maximum flexibility.
+                    </p>
+                </div>
+            </div>
+
+
+
+
+
+    </section>
+
+     <!--B2B Onboarding Section-->
+    <section id="b2b-onboarding" class="bg-white py-5">
+            <div class="container">
+                <!-- Header -->
+                <div class="mb-4 text-center">
+                    <h2 class="fs-5 fw-light mb-2" style="font-family: 'Poppins', sans-serif;">
+                        Join as a Facility ManagementProvider
+                    </h2>
+                    <p class="text-muted small fw-light" style="font-family: 'Poppins', sans-serif;">
+                        Grow your business with access to thousands of clients across Egypt
+                    </p>
+                </div>
+                </div>
+
+                <!-- Benefits -->
+                <div class="row g-3 mb-4 text-center">
+                    <div class="col-md-4">
+                        <div class="benefit-card p-3">
+                            <div class="benefit-icon"><i class="bi bi-bullseye"></i></div>
+                            <h6 class="fw-light mb-1">More Service Requests</h6>
+                            <p class="text-muted small fw-light">
+                                Access to a growing client base actively seeking facility management services
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="benefit-card p-3">
+                            <div class="benefit-icon"><i class="bi bi-bar-chart"></i></div>
+                            <h6 class="fw-light mb-1">Clear Scheduling</h6>
+                            <p class="text-muted small fw-light">
+                                Organized dashboard to manage appointments, technicians, and service timelines
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="benefit-card p-3">
+                            <div class="benefit-icon"><i class="bi bi-award"></i></div>
+                            <h6 class="fw-light mb-1">Faster Collection</h6>
+                            <p class="text-muted small fw-light">
+                                Quick payment processing with multiple payment gateway integrations
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Free Trial Banner -->
+                <div class="card rounded-3 mb-4 p-4 text-center text-white shadow-lg" style="background-color:#12395F;">
+                    <div class="d-flex justify-content-center align-items-center mb-2 gap-2">
+                        <i class="bi bi-gift"></i>
+                        <h6 class="fw-light mb-0">30-Day Free Trial</h6>
+                    </div>
+                    <p class="text-light small fw-light mb-3">
+                        Start with a completely free 30-day trial. No credit card required. Experience all Silver tier features and see how our platform can transform your business.
+                    </p>
+                    <a href="#" class="btn btn-light text-primary rounded-3 px-4 py-2 shadow-sm">
+                        Start Free Trial
+                    </a>
+                </div>
+
+        </section>
+
+
+
+</main>

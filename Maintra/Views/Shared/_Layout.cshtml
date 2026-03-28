@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - FM Marketplace</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        /* Glass Button */
+        .btn-glass {
+            background: rgba(29, 93, 154, 0.2); 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #1D5D9A;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+        .btn-glass:hover {
+            background: rgba(29, 93, 154, 0.4);
+            color: #0A1F34;
+        }
+
+        /* Footer Links Hover */
+        .hover-link:hover {
+            color: #0dcaf0 !important;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm">
+            <div class="container-fluid">
+                <!-- Logo -->
+                <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                    <img src="~/Copilot_20251201_223011.png" alt="Maintra" style="height:60px;" class="me-2" />
+                    <span class="fw-bold text-primary">Maintra</span>
+                </a>
+
+                <!-- Toggle Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Links -->
+                <div class="navbar-collapse collapse" id="mainNavbar">
+                    <ul class="navbar-nav mb-lg-0 mb-2 me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Service" asp-action="Index">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Provider" asp-action="Index">Companies</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="HowItWorks">How It Works</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Support" asp-action="Contact">Contact</a></li>
+                    </ul>
+
+                    <!-- Auth Buttons -->
+                    <div class="d-flex">
+                        <a class="btn btn-glass me-2" asp-area="Identity" asp-controller="Account" asp-action="Login">Login</a>
+                        <a class="btn btn-primary" asp-area="Identity" asp-controller="Account" asp-action="Register">Register</a>
+
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div style="padding-top: 7rem;">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5" style="background-color:#101828; color:#ccc;">
+        <div class="container">
+            <div class="row">
+                <!-- FM Marketplace -->
+                <div class="col-lg-3 mb-4">
+                    <h5 class="text-white">FM Marketplace</h5>
+                    <p>Connecting clients with Egypt's top facility management companies.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://instagram.com" target="_blank" class="text-secondary text-decoration-none hover-link">Instagram</a>
+                        <a href="https://linkedin.com" target="_blank" class="text-secondary text-decoration-none hover-link">LinkedIn</a>
+                        <a href="https://wa.me/" target="_blank" class="text-secondary text-decoration-none hover-link">WhatsApp</a>
+                    </div>
+                </div>
+
+                <!-- Platform -->
+                <div class="col-lg-2 mb-4">
+                    <h6 class="text-white">Platform</h6>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Home" asp-action="Index" class="text-secondary text-decoration-none hover-link">Home</a></li>
+                        <li><a asp-controller="Service" asp-action="Index" class="text-secondary text-decoration-none hover-link">Services</a></li>
+                        <li><a asp-controller="Home" asp-action="HowItWorks" class="text-secondary text-decoration-none hover-link">How It Works</a></li>
+                        <li><a asp-controller="Provider" asp-action="Index" class="text-secondary text-decoration-none hover-link">Companies</a></li>
+                    </ul>
+                </div>
+
+                <!-- For Users -->
+                <div class="col-lg-2 mb-4">
+                    <h6 class="text-white">For Users</h6>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Request" asp-action="Create" class="text-secondary text-decoration-none hover-link">Create Request</a></li>
+                        <li><a asp-controller="Quote" asp-action="Index" class="text-secondary text-decoration-none hover-link">View Offers</a></li>
+                        <li><a asp-area="Identity" asp-controller="Account" asp-action="Login" class="text-secondary text-decoration-none hover-link">Client Login</a></li>
+                        <li><a asp-area="Identity" asp-controller="Account" asp-action="Register" class="text-secondary text-decoration-none hover-link">Client Register</a></li>
+                    </ul>
+                </div>
+
+                <!-- For Companies -->
+                <div class="col-lg-2 mb-4">
+                    <h6 class="text-white">For Companies</h6>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Provider" asp-action="Dashboard" class="text-secondary text-decoration-none hover-link">Provider Dashboard</a></li>
+                        <li><a asp-controller="Provider" asp-action="Register" class="text-secondary text-decoration-none hover-link">Join as Partner</a></li>
+                        <li><a asp-controller="Provider" asp-action="Pricing" class="text-secondary text-decoration-none hover-link">Pricing Plans</a></li>
+                        <li><a asp-controller="Provider" asp-action="Resources" class="text-secondary text-decoration-none hover-link">Resources</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="col-lg-3 mb-4">
+                    <h6 class="text-white">Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Support" asp-action="HelpCenter" class="text-secondary text-decoration-none hover-link">Help Center</a></li>
+                        <li><a asp-controller="Admin" asp-action="Index" class="text-secondary text-decoration-none hover-link">Admin Panel</a></li>
+                        <li><a asp-controller="Support" asp-action="Contact" class="text-secondary text-decoration-none hover-link">Contact Us</a></li>
+                        <li><a asp-controller="Home" asp-action="Privacy" class="text-secondary text-decoration-none hover-link">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-top border-secondary mt-3 pt-3 text-center">
+                <p class="text-secondary mb-0">© 2025 FM Marketplace. All rights reserved.</p>
+                <div class="d-flex justify-content-center mt-2 gap-4">
+                    <a asp-controller="Home" asp-action="Terms" class="text-secondary text-decoration-none hover-link">Terms of Service</a>
+                    <a asp-controller="Home" asp-action="Privacy" class="text-secondary text-decoration-none hover-link">Privacy Policy</a>
+                    <a asp-controller="Home" asp-action="Cookies" class="text-secondary text-decoration-none hover-link">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

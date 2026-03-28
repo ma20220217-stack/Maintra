@@ -1,0 +1,133 @@
+﻿@model IEnumerable<Maintra.Models.TechnicianSocialLink>
+
+@{
+    ViewData["Title"] = "Social Links";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int TechnicianId = ViewBag.TechnicianId;
+    string TechnicianName = ViewBag.TechnicianName;
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0">🔗 Social Links - @TechnicianName</h1>
+            <p class="text-muted">Manage your Technician's social media presence</p>
+        </div>
+        <div>
+            <a asp-action="Dashboard" asp-route-id="@TechnicianId" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="card-title mb-0">➕ Add New Social Link</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="AddSocialLink" asp-route-TechnicianId="@TechnicianId" method="post">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <select name="platformName" class="form-select" required>
+                            <option value="">-- Select Platform --</option>
+                            <option value="Facebook">Facebook</option>
+                            <option value="Twitter">Twitter</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="TikTok">TikTok</option>
+                            <option value="Snapchat">Snapchat</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Telegram">Telegram</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="url" name="profileUrl" class="form-control" placeholder="Profile URL (https://...)" required />
+                    </div>
+                    <div class="col-md-1">
+                        <input type="url" name="iconUrl" class="form-control" placeholder="Icon URL (optional)" />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-plus-circle"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    @if (!Model.Any())
+    {
+        <div class="card shadow-sm">
+            <div class="card-body py-5 text-center">
+                <i class="fas fa-share-alt fa-4x text-muted mb-3"></i>
+                <h4>No Social Links Added</h4>
+                <p class="text-muted">Add your Technician's social media profiles.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm @(item.IsActive ? "" : "bg-light")">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="d-flex align-items-center">
+                                    <div class="me-3">
+                                        @if (!string.IsNullOrEmpty(item.IconUrl))
+                                        {
+                                            <img src="@item.IconUrl" alt="@item.PlatformName" style="width: 32px; height: 32px;" />
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-share-alt fa-2x text-primary"></i>
+                                        }
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-1">@item.PlatformName</h5>
+                                        <a href="@item.ProfileUrl" target="_blank" class="text-truncate d-block" style="max-width: 200px;">
+                                            @item.ProfileUrl
+                                        </a>
+                                        @if (!item.IsActive)
+                                        {
+                                            <span class="badge bg-secondary mt-2">Inactive</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="btn-group">
+                                    <form asp-action="ToggleSocialLink" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm @(item.IsActive ? "btn-warning" : "btn-success")">
+                                            <i class="fas @(item.IsActive ? "fa-pause" : "fa-play")"></i>
+                                        </button>
+                                    </form>
+                                    <form asp-action="DeleteSocialLink" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this social link?');">
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            @if (!string.IsNullOrEmpty(item.Notes))
+                            {
+                                <p class="card-text small text-muted mt-2">
+                                    <i class="fas fa-info-circle"></i> @item.Notes
+                                </p>
+                            }
+                            <p class="card-text mt-2">
+                                <small class="text-muted">
+                                    Added: @item.CreatedAt.ToString("MMM dd, yyyy")
+                                </small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

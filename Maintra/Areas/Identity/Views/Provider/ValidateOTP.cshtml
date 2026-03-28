@@ -1,0 +1,47 @@
+﻿@model Maintra.ViewModels.ValidateOTPVM
+
+@{
+    ViewData["Title"] = "Validate OTP";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card rounded-lg border-0 shadow-lg">
+                <div class="card-header bg-info py-4 text-center text-white">
+                    <h2 class="mb-0">🔢 Validate OTP</h2>
+                    <p class="mb-0 mt-2">Enter the code sent to your email</p>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="ValidateOTP" method="post">
+                        <input type="hidden" asp-for="ApplicationUserId" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-floating mb-4">
+                            <input asp-for="OTP" class="form-control" placeholder="Enter OTP" maxlength="4" />
+                            <label asp-for="OTP">Enter OTP</label>
+                            <span asp-validation-for="OTP" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-info btn-lg text-white">
+                                <i class="fas fa-check-circle"></i> Verify OTP
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer py-3 text-center">
+                    <div class="small">
+                        Didn't receive code? <a asp-action="ForgetPassword" class="text-primary">Try again</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

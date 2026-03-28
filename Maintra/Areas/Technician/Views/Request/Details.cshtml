@@ -1,0 +1,23 @@
+﻿@model Request
+
+
+<section class="py-5">
+    <div class="px-lg-5 container my-5 px-4">
+        <div class="row gx-4 gx-lg-5 align-items-center">
+            @* <div class="col-md-6"><img class="card-img-top mb-md-0 mb-5" src="~/Request_img/@Model.Photo" alt="..." /></div> *@
+            <div class="col-md-10">
+                <img class="card-img-top mb-md-0 mb-5" style="width:300px; height:200px" src="~/Request_img/@Model.Photo" alt="..." />
+                <p class="fs-4 mb-1">User Name: @Model.ApplicationUser.ٍFullName</p>
+                <p class="fs-4 mb-1">Service Name: @Model.Service.Name</p>
+                <p class="fs-4 mb-1">City Name: @Model.Location.City</p>
+                <p class="fs-4 mb-1">Description: @Model.Description</p>
+                <p class="fs-4 mb-1">Phone Number: @Model.Phone</p>
+                <p class="fs-4 mb-1">Service Name: @Model.Service.Name</p>
+                <p class="fs-4 mb-1">CreatedAt: @Model.CreatedAt</p>
+                </<div>
+                    <a href="/Technician/Request" type="button" class="btn btn-success mt-2">Back</a>
+
+                </div>
+            </div>
+</section>
+

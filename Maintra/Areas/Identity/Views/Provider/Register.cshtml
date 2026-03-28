@@ -1,0 +1,951 @@
+﻿@model Maintra.ViewModels.ProviderMultiStepRegisterVM
+
+@{
+    ViewData["Title"] = "Register Provider";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>@ViewData["Title"] - Register Provider | Maintra</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/Identity/assets/vendor/fonts/iconify-icons.css" />
+    <link rel="stylesheet" href="~/Identity/assets/vendor/css/core.css" />
+    <link rel="stylesheet" href="~/Identity/assets/css/demo.css" />
+    <link rel="stylesheet" href="~/Identity/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <link rel="stylesheet" href="~/Identity/assets/vendor/css/pages/page-auth.css" />
+
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+
+    <script src="~/Identity/assets/vendor/js/helpers.js"></script>
+    <script src="~/Identity/assets/js/config.js"></script>
+
+    <style>
+        body {
+            background-color: #f7f7f9;
+            padding-top: 2rem;
+        }
+
+        .container-xxl {
+            max-width: 1400px !important;
+            width: 95% !important;
+        }
+
+        .card {
+            max-width: 1300px !important;
+            width: 100% !important;
+            margin: 0 auto;
+            border-radius: 24px;
+        }
+
+        .card-body {
+            padding: 3rem 4rem !important;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 3rem;
+            position: relative;
+            padding: 0 1rem;
+        }
+
+        .step-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: #e9ecef;
+            color: #6c757d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .step-item.active .step-number {
+            background-color: #696cff;
+            color: white;
+            box-shadow: 0 0 0 6px rgba(105, 108, 255, 0.2);
+        }
+
+        .step-item.completed .step-number {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .step-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        .step-item.active .step-title {
+            color: #696cff;
+            font-weight: 700;
+        }
+
+        .step-line {
+            position: absolute;
+            top: 25px;
+            left: 60%;
+            width: 80%;
+            height: 4px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+
+        .step-item.completed .step-line {
+            background-color: #28a745;
+        }
+
+        .service-checkbox {
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 1.25rem 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background-color: white;
+            display: flex;
+            align-items: center;
+        }
+
+            .service-checkbox:hover {
+                border-color: #696cff;
+                background-color: rgba(105, 108, 255, 0.05);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            }
+
+            .service-checkbox input {
+                width: 20px;
+                height: 20px;
+                margin-right: 12px;
+                accent-color: #696cff;
+            }
+
+        .plan-card {
+            border: 3px solid #dee2e6;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .plan-card:hover {
+                border-color: #696cff;
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(105, 108, 255, 0.1);
+            }
+
+            .plan-card.selected {
+                border-color: #696cff;
+                background-color: rgba(105, 108, 255, 0.02);
+                box-shadow: 0 10px 20px rgba(105, 108, 255, 0.15);
+            }
+
+                .plan-card.selected::before {
+                    content: '✓';
+                    position: absolute;
+                    top: 15px;
+                    right: 15px;
+                    width: 28px;
+                    height: 28px;
+                    background-color: #696cff;
+                    color: white;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: bold;
+                    font-size: 1.1rem;
+                }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #696cff;
+            line-height: 1.2;
+        }
+
+        .free-trial {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .doc-upload {
+            border: 3px dashed #dee2e6;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background-color: #f8f9fc;
+            cursor: pointer;
+        }
+
+            .doc-upload:hover {
+                border-color: #696cff;
+                background-color: rgba(105, 108, 255, 0.02);
+            }
+
+            .doc-upload i {
+                font-size: 2.8rem;
+                color: #696cff;
+                margin-bottom: 0.75rem;
+            }
+
+        .success-container {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3.5rem;
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+        }
+
+        .success-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .next-steps {
+            background-color: #f8f9fc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+            .next-steps h5 {
+                color: #495057;
+                font-weight: 700;
+                margin-bottom: 1.5rem;
+                display: flex;
+                align-items: center;
+            }
+
+            .next-steps ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+            .next-steps li {
+                display: flex;
+                align-items: center;
+                margin-bottom: 1rem;
+                font-size: 1.1rem;
+                color: #495057;
+            }
+
+                .next-steps li i {
+                    color: #28a745;
+                    font-size: 1.3rem;
+                    margin-right: 1rem;
+                }
+
+        .btn-login {
+            background-color: #696cff;
+            color: white;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            border: none;
+            margin-top: 1rem;
+        }
+
+            .btn-login:hover {
+                background-color: #5e61e6;
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(105, 108, 255, 0.3);
+            }
+
+        .back-home-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .back-home-link:hover {
+                color: #696cff;
+            }
+
+        .btn {
+            padding: 0.9rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+        }
+
+        .btn-primary {
+            background-color: #696cff;
+            border: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            border: none;
+        }
+
+        .step-content {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0.7;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .row {
+            margin-left: -1.5rem !important;
+            margin-right: -1.5rem !important;
+        }
+
+        .col-md-6, .col-md-4 {
+            padding-left: 1.5rem !important;
+            padding-right: 1.5rem !important;
+        }
+
+        .g-4 {
+            --bs-gutter-x: 3rem !important;
+        }
+
+        .authentication-inner {
+            max-width: 800px !important;
+            width: 100% !important;
+        }
+
+    </style>
+</head>
+<body>
+    <a href="/" class="back-home">
+        <i class="bx bx-arrow-back me-2"></i> Back to Home
+    </a>
+
+    <div class="container-xxl">
+        <div class="authentication-wrapper authentication-basic container-p-y">
+            <div class="authentication-inner">
+                <div class="card px-sm-6 px-0 shadow-lg">
+                    <div class="card-body p-5">
+
+                        <div class="app-brand justify-content-center mb-4">
+                            <a href="/" class="app-brand-link gap-3">
+                                <span class="app-brand-logo demo">
+                                    <span class="text-primary">
+                                        <svg width="30" height="48" viewBox="0 0 25 42">
+                                            <path d="M13.7918663,0.358365126 L3.39788168,7.44174259 C0.566865006,9.69408886 -0.379795268,12.4788597 0.557900856,15.7960551 C0.68998853,16.2305145 1.09562888,17.7872135 3.12357076,19.2293357 C3.8146334,19.7207684 5.32369333,20.3834223 7.65075054,21.2172976 L7.59773219,21.2525164 L2.63468769,24.5493413 C0.445452254,26.3002124 0.0884951797,28.5083815 1.56381646,31.1738486 C2.83770406,32.8170431 5.20850219,33.2640127 7.09180128,32.5391577 C8.347334,32.0559211 11.4559176,30.0011079 16.4175519,26.3747182 C18.0338572,24.4997857 18.6973423,22.4544883 18.4080071,20.2388261 C17.963753,17.5346866 16.1776345,15.5799961 13.0496516,14.3747546 L10.9194936,13.4715819 L18.6192054,7.984237 L13.7918663,0.358365126 Z" fill="#696cff" />
+                                        </svg>
+                                    </span>
+                                </span>
+                                <span class="app-brand-text demo text-heading fw-bold" style="font-size: 1.8rem;">Maintra</span>
+                            </a>
+                        </div>
+
+
+                        <h4 class="mb-2 text-center">Register Your Provider</h4>
+                        <p class="text-muted mb-6 text-center" style="font-size: 1.1rem;">Join our network of facility management providers</p>
+                        <div class="steps-container mb-5">
+                            <div class="step-item active" id="step1Indicator">
+                                <div class="step-number">1</div>
+                                <div class="step-title">Provider Info</div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-item" id="step2Indicator">
+                                <div class="step-number">2</div>
+                                <div class="step-title">Services</div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-item" id="step3Indicator">
+                                <div class="step-number">3</div>
+                                <div class="step-title">Subscription</div>
+                                <div class="step-line"></div>
+                            </div>
+                            <div class="step-item" id="step4Indicator">
+                                <div class="step-number">4</div>
+                                <div class="step-title">Documents</div>
+                            </div>
+                        </div>
+
+
+                        <form asp-area="Identity" asp-action="Register" asp-controller="Provider" method="post" enctype="multipart/form-data" id="ProviderRegisterForm">
+                            @Html.AntiForgeryToken()
+
+                            <!-- STEP 1: Provider INFO  -->
+                            <div id="step1" class="step-content">
+                                <h5 class="d-flex align-items-center mb-4">
+                                    <span class="badge bg-primary me-2" style="width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;">1</span>
+                                    Provider Information
+                                </h5>
+
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ProviderName" class="form-label fw-semibold">Provider Name</label>
+                                            <input type="text" class="form-control form-control-lg" id="ProviderName" name="ProviderName" placeholder="ABC Facilities Ltd." required>
+                                            <div class="invalid-feedback">Provider name is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="RegistrationNumber" class="form-label fw-semibold">Registration Number</label>
+                                            <input type="text" class="form-control form-control-lg" id="RegistrationNumber" name="RegistrationNumber" placeholder="CR-123456789" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ProviderEmail" class="form-label fw-semibold">Provider Email</label>
+                                            <input type="email" class="form-control form-control-lg" id="ProviderEmail" name="ProviderEmail" placeholder="info@Provider.com" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ProviderPhone" class="form-label fw-semibold">Provider Phone</label>
+                                            <input type="tel" class="form-control form-control-lg" id="ProviderPhone" name="ProviderPhone" placeholder="+20 2XXXX XXXX" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="City" class="form-label fw-semibold">City</label>
+                                            <input type="text" class="form-control form-control-lg" id="City" name="City" placeholder="Cairo" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="OfficeAddress" class="form-label fw-semibold">Office Address</label>
+                                            <input type="text" class="form-control form-control-lg" id="OfficeAddress" name="OfficeAddress" placeholder="Street, Building" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ContactPerson" class="form-label fw-semibold">Contact Person</label>
+                                            <input type="text" class="form-control form-control-lg" id="ContactPerson" name="ContactPerson" placeholder="Mohamed Ali" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ContactPhone" class="form-label fw-semibold">Contact Phone</label>
+                                            <input type="tel" class="form-control form-control-lg" id="ContactPhone" name="ContactPhone" placeholder="+20 1XX XXX XXXX" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="Password" class="form-label fw-semibold">Password</label>
+                                            <div class="input-group input-group-merge">
+                                                <input type="password" class="form-control form-control-lg" id="Password" name="Password" placeholder="Min. 8 characters" required>
+                                                <span class="input-group-text cursor-pointer" onclick="togglePassword('Password', this)">
+                                                    <i class="bx bx-hide"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ConfirmPassword" class="form-label fw-semibold">Confirm Password</label>
+                                            <div class="input-group input-group-merge">
+                                                <input type="password" class="form-control form-control-lg" id="ConfirmPassword" name="ConfirmPassword" placeholder="Confirm password" required>
+                                                <span class="input-group-text cursor-pointer" onclick="togglePassword('ConfirmPassword', this)">
+                                                    <i class="bx bx-hide"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 text-end">
+                                    <button type="button" class="btn btn-primary btn-lg px-5" onclick="validateStep1()">
+                                        Continue <i class="bx bx-arrow-back ms-2" style="transform: rotate(180deg);"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 2: SERVICES -->
+                            <div id="step2" class="step-content" style="display: none;">
+                                <h5 class="d-flex align-items-center mb-4">
+                                    <span class="badge bg-primary me-2" style="width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;">2</span>
+                                    Services Offered
+                                </h5>
+                                <p class="text-muted mb-4">Select all services your Provider provides</p>
+
+                                <div class="row g-4 mb-6">
+                                    <div class="col-md-4">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" name="SelectedServiceIds" value="1" id="service_1">
+                                            <label for="service_1">HVAC & Air Conditioning</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" name="SelectedServiceIds" value="2" id="service_2">
+                                            <label for="service_2">Electrical Services</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" name="SelectedServiceIds" value="3" id="service_3">
+                                            <label for="service_3">Plumbing & Water Systems</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" name="SelectedServiceIds" value="4" id="service_4">
+                                            <label for="service_4">Cleaning Services</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" name="SelectedServiceIds" value="5" id="service_5">
+                                            <label for="service_5">Painting & Decoration</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" name="SelectedServiceIds" value="6" id="service_6">
+                                            <label for="service_6">Carpentry & Woodwork</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" name="SelectedServiceIds" value="7" id="service_7">
+                                            <label for="service_7">Security Systems</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" name="SelectedServiceIds" value="8" id="service_8">
+                                            <label for="service_8">Landscaping & Gardens</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="service-checkbox">
+                                            <input type="checkbox" name="SelectedServiceIds" value="9" id="service_9">
+                                            <label for="service_9">General Maintenance</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-6">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg px-5" onclick="prevStep()">
+                                        <i class="bx bx-arrow-back me-2"></i> Previous
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-lg px-5" onclick="validateStep2()">
+                                        Continue <i class="bx bx-arrow-back ms-2" style="transform: rotate(180deg);"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 3: SUBSCRIPTION -->
+                            <div id="step3" class="step-content" style="display: none;">
+                                <h5 class="d-flex align-items-center mb-4">
+                                    <span class="badge bg-primary me-2" style="width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;">3</span>
+                                    Choose Subscription Plan
+                                </h5>
+
+                                <div class="row g-4 mb-6">
+                                    <div class="col-md-4">
+                                        <div class="plan-card selected" onclick="selectPlan('Bronze')">
+                                            <h4 class="fw-bold mb-3">Bronze</h4>
+                                            <div class="plan-price mb-2">500 EGP</div>
+                                            <div class="text-muted mb-3">/Month</div>
+                                            <div class="free-trial">30 day free trial included!</div>
+                                            <input type="radio" name="SubscriptionPlan" value="Bronze" id="plan_Bronze" class="d-none" checked>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="plan-card" onclick="selectPlan('Silver')">
+                                            <h4 class="fw-bold mb-3">Silver</h4>
+                                            <div class="plan-price mb-2">1,200 EGP</div>
+                                            <div class="text-muted mb-3">/Month</div>
+                                            <input type="radio" name="SubscriptionPlan" value="Silver" id="plan_Silver" class="d-none">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="plan-card" onclick="selectPlan('Gold')">
+                                            <h4 class="fw-bold mb-3">Gold</h4>
+                                            <div class="plan-price mb-2">2,000 EGP</div>
+                                            <div class="text-muted mb-3">/Month</div>
+                                            <input type="radio" name="SubscriptionPlan" value="Gold" id="plan_Gold" class="d-none">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-6">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg px-5" onclick="prevStep()">
+                                        <i class="bx bx-arrow-back me-2"></i> Previous
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-lg px-5" onclick="nextStep()">
+                                        Continue <i class="bx bx-arrow-back ms-2" style="transform: rotate(180deg);"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 4: DOCUMENTS -->
+                            <div id="step4" class="step-content" style="display: none;">
+                                <h5 class="d-flex align-items-center mb-4">
+                                    <span class="badge bg-primary me-2" style="width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;">4</span>
+                                    Upload Required Documents
+                                </h5>
+
+                                <div class="row g-4 mb-6">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-bold fs-6">Business License</label>
+                                            <p class="text-muted small mb-2">Upload business license (PDF, JPG, PNG)</p>
+                                            <div class="doc-upload">
+                                                <i class="bx bx-cloud-upload"></i>
+                                                <p class="fw-medium mb-1">Click to upload or drag and drop</p>
+                                                <p class="text-muted small mb-0">Max file size: 5MB</p>
+                                                <input type="file" class="d-none" id="BusinessLicense" name="BusinessLicense" accept=".pdf,.jpg,.jpeg,.png">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-bold fs-6">Insurance Certificate</label>
+                                            <p class="text-muted small mb-2">Upload insurance certificate (PDF, JPG, PNG)</p>
+                                            <div class="doc-upload">
+                                                <i class="bx bx-cloud-upload"></i>
+                                                <p class="fw-medium mb-1">Click to upload or drag and drop</p>
+                                                <p class="text-muted small mb-0">Max file size: 5MB</p>
+                                                <input type="file" class="d-none" id="InsuranceCertificate" name="InsuranceCertificate" accept=".pdf,.jpg,.jpeg,.png">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-bold fs-6">Tax Registration</label>
+                                            <p class="text-muted small mb-2">Upload tax registration (PDF, JPG, PNG)</p>
+                                            <div class="doc-upload">
+                                                <i class="bx bx-cloud-upload"></i>
+                                                <p class="fw-medium mb-1">Click to upload or drag and drop</p>
+                                                <p class="text-muted small mb-0">Max file size: 5MB</p>
+                                                <input type="file" class="d-none" id="TaxRegistration" name="TaxRegistration" accept=".pdf,.jpg,.jpeg,.png">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label fw-bold fs-6">Provider Profile</label>
+                                            <p class="text-muted small mb-2">Upload Provider profile (PDF, JPG, PNG)</p>
+                                            <div class="doc-upload">
+                                                <i class="bx bx-cloud-upload"></i>
+                                                <p class="fw-medium mb-1">Click to upload or drag and drop</p>
+                                                <p class="text-muted small mb-0">Max file size: 5MB</p>
+                                                <input type="file" class="d-none" id="ProviderProfileDoc" name="ProviderProfileDoc" accept=".pdf,.jpg,.jpeg,.png">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-info d-flex align-items-center mb-6">
+                                    <i class="bx bx-info-circle fs-4 me-3"></i>
+                                    <div>
+                                        <strong>Note:</strong> All documents will be verified by our team within 24-48 hours. You'll receive an email once your account is approved.
+                                    </div>
+                                </div>
+
+                                <div class="form-check mb-6">
+                                    <input class="form-check-input" type="checkbox" id="AgreeToTerms" name="AgreeToTerms" value="true" required>
+                                    <label class="form-check-label" for="AgreeToTerms">
+                                        I agree to the <a href="#" class="text-primary">Terms of Service</a>, <a href="#" class="text-primary">Privacy Policy</a>, and Provider verification process
+                                    </label>
+                                </div>
+
+                                <div class="d-flex justify-content-between mt-6">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg px-5" onclick="prevStep()">
+                                        <i class="bx bx-arrow-back me-2"></i> Previous
+                                    </button>
+                                    <button type="submit" class="btn btn-success btn-lg px-5">
+                                        <i class="bx bx-check-circle me-2"></i> Submit Application
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+
+                        <p class="mb-0 mt-6 text-center">
+                            <span class="text-muted">Already registered?</span>
+                            <a asp-action="Login" asp-controller="Provider" class="fw-bold text-primary ms-1">
+                                Sign in
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="registrationSuccess" style="display: none;">
+        <div class="container-xxl">
+            <div class="authentication-wrapper authentication-basic container-p-y">
+                <div class="authentication-inner">
+                    <div class="card px-sm-6 px-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <div class="success-container">
+                                <div class="success-icon">
+                                    <i class="bx bx-check"></i>
+                                </div>
+                                <h1 class="success-title">Registration Submitted!</h1>
+                                <p class="success-message">
+                                    Thank you for registering your Provider!<br>
+                                    Your application is under review. Our verification team will process your documents within 24-48 hours.
+                                </p>
+
+                                <div class="next-steps">
+                                    <h5>
+                                        <i class="bx bx-time-five me-2" style="color: #696cff;"></i>
+                                        What's Next?
+                                    </h5>
+                                    <ul>
+                                        <li>
+                                            <i class="bx bx-check-circle"></i>
+                                            Document verification (1-2 business days)
+                                        </li>
+                                        <li>
+                                            <i class="bx bx-check-circle"></i>
+                                            Account activation email
+                                        </li>
+                                        <li>
+                                            <i class="bx bx-check-circle"></i>
+                                            Dashboard access granted
+                                        </li>
+                                        <li>
+                                            <i class="bx bx-check-circle"></i>
+                                            Start receiving service requests
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <a asp-action="Login" asp-controller="Provider" class="btn btn-login">
+                                    Go to Login
+                                </a>
+                                <div>
+                                    <a href="/" class="back-home-link">
+                                        <i class="bx bx-arrow-back me-1"></i> Back to Home
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="~/Identity/assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="~/Identity/assets/vendor/libs/popper/popper.js"></script>
+    <script src="~/Identity/assets/vendor/js/bootstrap.js"></script>
+    <script src="~/Identity/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+    <script src="~/Identity/assets/vendor/js/menu.js"></script>
+    <script src="~/Identity/assets/js/main.js"></script>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.doc-upload').forEach(uploadDiv => {
+                uploadDiv.addEventListener('click', function() {
+                    const fileInput = this.querySelector('input[type="file"]');
+                    if (fileInput) fileInput.click();
+                });
+            });
+
+            ['BusinessLicense', 'InsuranceCertificate', 'TaxRegistration', 'ProviderProfileDoc'].forEach(id => {
+                document.getElementById(id)?.addEventListener('change', function(e) {
+                    if (this.files.length > 0) {
+                        const parent = this.closest('.doc-upload');
+                        const fileName = this.files[0].name;
+                        parent.innerHTML = `<i class="bx bx-check-circle text-success" style="font-size: 2.5rem;"></i>
+                                           <p class="fw-medium text-success mb-1">File selected: ${fileName.substring(0, 30)}${fileName.length > 30 ? '...' : ''}</p>
+                                           <p class="text-muted small mb-0">Click to change</p>
+                                           <input type="file" class="d-none" id="${id}" name="${id}" accept=".pdf,.jpg,.jpeg,.png">`;
+                    }
+                });
+            });
+        });
+
+        function togglePassword(inputId, element) {
+            const passwordInput = document.getElementById(inputId);
+            const icon = element.querySelector('i');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.className = 'bx bx-show';
+            } else {
+                passwordInput.type = 'password';
+                icon.className = 'bx bx-hide';
+            }
+        }
+
+        function selectPlan(planName) {
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            document.getElementById(`plan_${planName}`).checked = true;
+        }
+
+        function validateStep1() {
+            const requiredFields = ['ProviderName', 'ProviderEmail', 'ProviderPhone', 'City', 'OfficeAddress', 'ContactPerson', 'ContactPhone', 'Password', 'ConfirmPassword'];
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                const input = document.getElementById(field);
+                if (!input.value.trim()) {
+                    input.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+
+            const password = document.getElementById('Password').value;
+            const confirmPassword = document.getElementById('ConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                document.getElementById('ConfirmPassword').classList.add('is-invalid');
+                isValid = false;
+            }
+
+            if (isValid) {
+                nextStep();
+            }
+        }
+
+        function validateStep2() {
+            const selectedServices = document.querySelectorAll('input[name="SelectedServiceIds"]:checked');
+            if (selectedServices.length === 0) {
+                alert('Please select at least one service');
+                return;
+            }
+            nextStep();
+        }
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                document.getElementById(`step${currentStep}`).style.display = 'none';
+                document.getElementById(`step${currentStep}Indicator`).classList.remove('active');
+                document.getElementById(`step${currentStep}Indicator`).classList.add('completed');
+
+                currentStep++;
+                document.getElementById(`step${currentStep}`).style.display = 'block';
+                document.getElementById(`step${currentStep}Indicator`).classList.add('active');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).style.display = 'none';
+                document.getElementById(`step${currentStep}Indicator`).classList.remove('active');
+
+                currentStep--;
+                document.getElementById(`step${currentStep}`).style.display = 'block';
+                document.getElementById(`step${currentStep}Indicator`).classList.add('active');
+                document.getElementById(`step${currentStep}Indicator`).classList.remove('completed');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+       
+
+                document.getElementById('ProviderRegisterForm')?.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            let formData = new FormData(this);
+            let submitBtn = this.querySelector('button[type="submit"]');
+            let originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = "Processing...";
+            submitBtn.disabled = true;
+
+            try {
+                let response = await fetch(this.action, {
+                    method: this.method,
+                    body: formData
+                });
+
+                if (response.ok || response.redirected) {
+
+                    document.querySelector('.card').style.display = 'none';
+                    document.getElementById('registrationSuccess').style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                 
+                    let errorMsg = await response.text();
+                    alert("The controller is refusing to register because of these fields.:\n" + errorMsg);
+
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+    </script>
+</body>
+</html>

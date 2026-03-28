@@ -1,0 +1,51 @@
+﻿@model Maintra.ViewModels.CreateProviderCoverageAreaVM
+
+@{
+    ViewData["Title"] = "Add Coverage Area";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int ProviderId = ViewBag.ProviderId;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">➕ Add Coverage Area</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="AddCoverageArea" asp-route-ProviderId="@ProviderId" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="AreaId" class="form-label fw-bold">Select Area</label>
+                            <select asp-for="AreaId" class="form-select" asp-items="@(new SelectList(Model.CoverageAreas, "Id", "Name"))">
+                                <option value="">-- Choose an area --</option>
+                            </select>
+                            <span asp-validation-for="AreaId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Notes" class="form-label fw-bold">Additional Notes (Optional)</label>
+                            <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Any special notes about this area..."></textarea>
+                            <span asp-validation-for="Notes" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="CoverageAreas" asp-route-ProviderId="@ProviderId" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus-circle"></i> Add Area
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

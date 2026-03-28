@@ -1,0 +1,55 @@
+﻿@model Maintra.Models.ProviderProfile
+
+@{
+    ViewData["Title"] = "Provider Profile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">📄 Provider Profile - @Model.Provider?.Name</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="UpdateProfile" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="ProviderId" />
+                        <input type="hidden" asp-for="CreatedAt" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="About" class="form-label fw-bold">About Provider</label>
+                            <textarea asp-for="About" class="form-control" rows="6" placeholder="Tell your customers about your Provider..."></textarea>
+                            <span asp-validation-for="About" class="text-danger"></span>
+                            <small class="text-muted">Maximum 1000 characters</small>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="WorkingHours" class="form-label fw-bold">Working Hours</label>
+                            <input asp-for="WorkingHours" class="form-control" placeholder="e.g. Mon-Fri: 9AM-5PM, Sat: 10AM-2PM, Sun: Closed" />
+                            <span asp-validation-for="WorkingHours" class="text-danger"></span>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Dashboard" asp-route-id="@Model.ProviderId" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Dashboard
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

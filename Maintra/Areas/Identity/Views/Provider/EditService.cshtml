@@ -1,0 +1,53 @@
+﻿@model Maintra.ViewModels.EditProviderServiceVM
+
+@{
+    ViewData["Title"] = "Edit Service";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int ProviderId = ViewBag.ProviderId;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">✏️ Edit Service</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="EditService" asp-route-id="@Model.Id" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ServiceId" class="form-label fw-bold">Select Service</label>
+                            <select asp-for="ServiceId" class="form-select" asp-items="@(new SelectList(Model.Services, "Id", "Name"))">
+                                <option value="">-- Choose a service --</option>
+                            </select>
+                            <span asp-validation-for="ServiceId" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Notes" class="form-label fw-bold">Additional Notes (Optional)</label>
+                            <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="Notes" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Services" asp-route-ProviderId="@ProviderId" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Service
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
