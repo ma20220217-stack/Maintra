@@ -15,17 +15,15 @@ namespace Maintra
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
                 ?? "Server=.;Database=Maintra;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=true";
 
-            // Register all configs (DbContext, Identity, Repositories, Email)
             builder.Services.RegisterConfig(connectionString, builder.Environment);
 
             builder.Services.AddScoped<IDBInitializer, DBInitializer>();
 
 
 
-            // Controllers فقط (بدون Localization)
+            
             builder.Services.AddControllersWithViews();
 
-            // Session
             builder.Services.AddDistributedMemoryCache();
             builder.Services.AddSession(options =>
             {
@@ -40,7 +38,6 @@ namespace Maintra
             var service = scope.ServiceProvider.GetService<IDBInitializer>();
             service!.Initialize();
 
-            // Middleware pipeline
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");

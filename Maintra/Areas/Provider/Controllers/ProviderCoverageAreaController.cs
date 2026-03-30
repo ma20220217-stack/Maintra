@@ -83,7 +83,7 @@ namespace Maintra.Areas.Provider.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> update(int id, CancellationToken cancellationToken)
+        public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
         {
             var item = await _providerCoverageAreaRepository.GetOneAsync(
                 e => e.Id == id,
@@ -102,7 +102,7 @@ namespace Maintra.Areas.Provider.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> update(EditProviderCoverageAreaVM EditProviderCoverageAreaVM, CancellationToken cancellationToken)
+        public async Task<IActionResult> Edit(EditProviderCoverageAreaVM EditProviderCoverageAreaVM, CancellationToken cancellationToken)
         {
             if (!ModelState.IsValid)
             {
@@ -138,7 +138,7 @@ namespace Maintra.Areas.Provider.Controllers
             TempData["success-notification"] = "Updated Successfully";
             return RedirectToAction("Index");
         }
-
+     
         public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
         {
             var item = await _providerCoverageAreaRepository.GetOneAsync(

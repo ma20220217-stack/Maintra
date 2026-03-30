@@ -51,8 +51,8 @@ namespace Maintra.Models
 
 
         public Location Location { get; set; } = null!;
-
-        public Provider? AssignedProvider { get; set; }
+        //[ForeignKey(nameof(AssignedproviderId))]
+        public Provider? AssignedproviderId { get; set; }
         public Transaction? Transaction { get; set; }
         public Review? Review { get; set; }
         public Service Service { get; set; }

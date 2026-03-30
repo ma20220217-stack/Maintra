@@ -10,7 +10,7 @@ namespace Maintra.ViewModels
         public int ServiceId { get; set; }
 
         [StringLength(300, ErrorMessage = "Notes cannot exceed 300 characters")]
-        public string? Notes { get; set; }
+        public string? Description { get; set; }
         public IEnumerable<Service>? Services { get; set; }
     }
 }

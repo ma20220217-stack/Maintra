@@ -374,6 +374,17 @@
             width: 100% !important;
         }
 
+        html, body {
+            scroll-behavior: smooth;
+            height: auto !important;
+            overflow-x: hidden;
+        }
+
+        .authentication-wrapper {
+            min-height: auto !important;
+            height: auto !important;
+        }
+
     </style>
 </head>
 <body>
@@ -652,7 +663,6 @@
                                             <div class="doc-upload">
                                                 <i class="bx bx-cloud-upload"></i>
                                                 <p class="fw-medium mb-1">Click to upload or drag and drop</p>
-                                                <p class="text-muted small mb-0">Max file size: 5MB</p>
                                                 <input type="file" class="d-none" id="BusinessLicense" name="BusinessLicense" accept=".pdf,.jpg,.jpeg,.png">
                                             </div>
                                         </div>
@@ -664,7 +674,6 @@
                                             <div class="doc-upload">
                                                 <i class="bx bx-cloud-upload"></i>
                                                 <p class="fw-medium mb-1">Click to upload or drag and drop</p>
-                                                <p class="text-muted small mb-0">Max file size: 5MB</p>
                                                 <input type="file" class="d-none" id="InsuranceCertificate" name="InsuranceCertificate" accept=".pdf,.jpg,.jpeg,.png">
                                             </div>
                                         </div>
@@ -676,7 +685,6 @@
                                             <div class="doc-upload">
                                                 <i class="bx bx-cloud-upload"></i>
                                                 <p class="fw-medium mb-1">Click to upload or drag and drop</p>
-                                                <p class="text-muted small mb-0">Max file size: 5MB</p>
                                                 <input type="file" class="d-none" id="TaxRegistration" name="TaxRegistration" accept=".pdf,.jpg,.jpeg,.png">
                                             </div>
                                         </div>
@@ -688,7 +696,6 @@
                                             <div class="doc-upload">
                                                 <i class="bx bx-cloud-upload"></i>
                                                 <p class="fw-medium mb-1">Click to upload or drag and drop</p>
-                                                <p class="text-muted small mb-0">Max file size: 5MB</p>
                                                 <input type="file" class="d-none" id="ProviderProfileDoc" name="ProviderProfileDoc" accept=".pdf,.jpg,.jpeg,.png">
                                             </div>
                                         </div>
@@ -930,7 +937,17 @@
 
                     document.querySelector('.card').style.display = 'none';
                     document.getElementById('registrationSuccess').style.display = 'block';
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+              
+                    setTimeout(() => {
+                window.scrollTo(0, 0);
+                document.documentElement.scrollTop = 0;
+                document.body.scrollTop = 0;
+                const wrapper = document.querySelector('.authentication-wrapper');
+                if (wrapper) {
+                    wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 100);
+                    
                 } else {
                  
                     let errorMsg = await response.text();

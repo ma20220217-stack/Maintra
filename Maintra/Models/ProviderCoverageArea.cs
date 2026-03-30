@@ -13,8 +13,8 @@ namespace Maintra.Models
         [Required]
         public int AreaId { get; set; }
 
-        [StringLength(300, ErrorMessage = "Notes cannot exceed 300 characters")]
-        public string? Notes { get; set; }
+        [StringLength(300, ErrorMessage = "Description cannot exceed 300 characters")]
+        public string? Description { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

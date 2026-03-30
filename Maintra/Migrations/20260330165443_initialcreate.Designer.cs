@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Maintra.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260324165110_userrole")]
-    partial class userrole
+    [Migration("20260330165443_initialcreate")]
+    partial class initialcreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -95,6 +95,9 @@ namespace Maintra.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("TechnicianId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
 
@@ -116,6 +119,8 @@ namespace Maintra.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.HasIndex("ProviderId1");
+
+                    b.HasIndex("TechnicianId");
 
                     b.ToTable("AspNetUsers", (string)null);
                 });
@@ -283,7 +288,7 @@ namespace Maintra.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Notes")
+                    b.Property<string>("Description")
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
@@ -373,7 +378,7 @@ namespace Maintra.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Notes")
+                    b.Property<string>("Description")
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
@@ -485,6 +490,9 @@ namespace Maintra.Migrations
                     b.Property<int>("RequestId")
                         .HasColumnType("int");
 
+                    b.Property<int>("TechnicianId")
+                        .HasColumnType("int");
+
                     b.Property<int>("quoteStatuse")
                         .HasColumnType("int");
 
@@ -493,6 +501,8 @@ namespace Maintra.Migrations
                     b.HasIndex("ProviderId");
 
                     b.HasIndex("RequestId");
+
+                    b.HasIndex("TechnicianId");
 
                     b.ToTable("Quote");
                 });
@@ -510,6 +520,9 @@ namespace Maintra.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<int?>("AssignedProviderId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("AssignedproviderIdId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedAt")
@@ -538,7 +551,7 @@ namespace Maintra.Migrations
 
                     b.HasIndex("ApplicationUserId");
 
-                    b.HasIndex("AssignedProviderId");
+                    b.HasIndex("AssignedproviderIdId");
 
                     b.HasIndex("LocationId");
 
@@ -571,6 +584,9 @@ namespace Maintra.Migrations
                     b.Property<int>("RequestId")
                         .HasColumnType("int");
 
+                    b.Property<int>("TechnicianId")
+                        .HasColumnType("int");
+
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
@@ -584,6 +600,8 @@ namespace Maintra.Migrations
 
                     b.HasIndex("RequestId")
                         .IsUnique();
+
+                    b.HasIndex("TechnicianId");
 
                     b.HasIndex("applicationUserId");
 
@@ -613,62 +631,6 @@ namespace Maintra.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Service");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "HVAC & Air Conditioning",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Electrical Services",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "Plumbing & Water Systems",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Name = "Cleaning Services",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Name = "Painting & Decoration",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Name = "Carpentry & Woodwork",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Name = "Security Systems",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Name = "Landscaping & Gardens",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Name = "General Maintenance",
-                            Status = false
-                        });
                 });
 
             modelBuilder.Entity("Maintra.Models.Technician", b =>
@@ -681,33 +643,211 @@ namespace Maintra.Migrations
 
                     b.Property<string>("ApplicationUserId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactEmail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactPhone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Docs")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Logo")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<double>("Rating")
+                        .HasColumnType("float");
+
+                    b.Property<bool>("Status")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Website")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("NationalId")
-                        .IsRequired()
-                        .HasMaxLength(14)
-                        .HasColumnType("nvarchar(14)");
+                    b.HasKey("Id");
 
-                    b.Property<string>("NationalIdCardPath")
-                        .HasColumnType("nvarchar(max)");
+                    b.ToTable("Technician");
+                });
 
-                    b.Property<int>("ServicId")
+            modelBuilder.Entity("Maintra.Models.TechnicianCoverageArea", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    b.Property<int>("serviceId")
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AreaId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("TechnicianId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ApplicationUserId");
+                    b.HasIndex("AreaId");
 
-                    b.HasIndex("serviceId");
+                    b.HasIndex("TechnicianId");
 
-                    b.ToTable("Technician");
+                    b.ToTable("TechnicianCoverageArea");
+                });
+
+            modelBuilder.Entity("Maintra.Models.TechnicianGallery", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TechnicianId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TechnicianId");
+
+                    b.ToTable("TechnicianGallery");
+                });
+
+            modelBuilder.Entity("Maintra.Models.TechnicianProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("About")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("TechnicianId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("WorkingHours")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TechnicianId")
+                        .IsUnique();
+
+                    b.ToTable("TechnicianProfile");
+                });
+
+            modelBuilder.Entity("Maintra.Models.TechnicianService", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("ServiceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TechnicianId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceId");
+
+                    b.HasIndex("TechnicianId");
+
+                    b.ToTable("TechnicianService");
+                });
+
+            modelBuilder.Entity("Maintra.Models.TechnicianSocialLink", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("IconUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("PlatformName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ProfileUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TechnicianId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TechnicianId");
+
+                    b.ToTable("TechnicianSocialLink");
                 });
 
             modelBuilder.Entity("Maintra.Models.Transaction", b =>
@@ -801,6 +941,33 @@ namespace Maintra.Migrations
                     b.HasIndex("ProviderId");
 
                     b.ToTable("userFavoriteProvider");
+                });
+
+            modelBuilder.Entity("Maintra.Models.UserFavoriteTechnician", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ApplicationUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("TechnicianId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationUserId");
+
+                    b.HasIndex("TechnicianId");
+
+                    b.ToTable("userFavoriteTechnician");
                 });
 
             modelBuilder.Entity("Maintra.Models.UserProfile", b =>
@@ -993,7 +1160,13 @@ namespace Maintra.Migrations
                         .WithMany()
                         .HasForeignKey("ProviderId1");
 
+                    b.HasOne("Maintra.Models.Technician", "Technician")
+                        .WithMany()
+                        .HasForeignKey("TechnicianId");
+
                     b.Navigation("Provider");
+
+                    b.Navigation("Technician");
                 });
 
             modelBuilder.Entity("Maintra.Models.ApplicationUserOTP", b =>
@@ -1111,9 +1284,17 @@ namespace Maintra.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Maintra.Models.Technician", "Technician")
+                        .WithMany()
+                        .HasForeignKey("TechnicianId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Provider");
 
                     b.Navigation("Request");
+
+                    b.Navigation("Technician");
                 });
 
             modelBuilder.Entity("Maintra.Models.Request", b =>
@@ -1124,9 +1305,9 @@ namespace Maintra.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Maintra.Models.Provider", "AssignedProvider")
+                    b.HasOne("Maintra.Models.Provider", "AssignedproviderId")
                         .WithMany()
-                        .HasForeignKey("AssignedProviderId");
+                        .HasForeignKey("AssignedproviderIdId");
 
                     b.HasOne("Maintra.Models.Location", "Location")
                         .WithMany()
@@ -1142,7 +1323,7 @@ namespace Maintra.Migrations
 
                     b.Navigation("ApplicationUser");
 
-                    b.Navigation("AssignedProvider");
+                    b.Navigation("AssignedproviderId");
 
                     b.Navigation("Location");
 
@@ -1163,6 +1344,12 @@ namespace Maintra.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Maintra.Models.Technician", "technician")
+                        .WithMany("Reviews")
+                        .HasForeignKey("TechnicianId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Maintra.Models.ApplicationUser", "applicationUser")
                         .WithMany()
                         .HasForeignKey("applicationUserId")
@@ -1174,25 +1361,79 @@ namespace Maintra.Migrations
                     b.Navigation("applicationUser");
 
                     b.Navigation("provider");
+
+                    b.Navigation("technician");
                 });
 
-            modelBuilder.Entity("Maintra.Models.Technician", b =>
+            modelBuilder.Entity("Maintra.Models.TechnicianCoverageArea", b =>
                 {
-                    b.HasOne("Maintra.Models.ApplicationUser", "ApplicationUser")
+                    b.HasOne("Maintra.Models.CoverageArea", "CoverageArea")
                         .WithMany()
-                        .HasForeignKey("ApplicationUserId")
+                        .HasForeignKey("AreaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Maintra.Models.Service", "service")
+                    b.HasOne("Maintra.Models.Technician", "Technician")
                         .WithMany()
-                        .HasForeignKey("serviceId")
+                        .HasForeignKey("TechnicianId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("ApplicationUser");
+                    b.Navigation("CoverageArea");
 
-                    b.Navigation("service");
+                    b.Navigation("Technician");
+                });
+
+            modelBuilder.Entity("Maintra.Models.TechnicianGallery", b =>
+                {
+                    b.HasOne("Maintra.Models.Technician", "Technician")
+                        .WithMany()
+                        .HasForeignKey("TechnicianId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Technician");
+                });
+
+            modelBuilder.Entity("Maintra.Models.TechnicianProfile", b =>
+                {
+                    b.HasOne("Maintra.Models.Technician", "Technician")
+                        .WithOne("TechnicianProfile")
+                        .HasForeignKey("Maintra.Models.TechnicianProfile", "TechnicianId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Technician");
+                });
+
+            modelBuilder.Entity("Maintra.Models.TechnicianService", b =>
+                {
+                    b.HasOne("Maintra.Models.Service", "Service")
+                        .WithMany()
+                        .HasForeignKey("ServiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Maintra.Models.Technician", "Technician")
+                        .WithMany()
+                        .HasForeignKey("TechnicianId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Service");
+
+                    b.Navigation("Technician");
+                });
+
+            modelBuilder.Entity("Maintra.Models.TechnicianSocialLink", b =>
+                {
+                    b.HasOne("Maintra.Models.Technician", "Technician")
+                        .WithMany()
+                        .HasForeignKey("TechnicianId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Technician");
                 });
 
             modelBuilder.Entity("Maintra.Models.Transaction", b =>
@@ -1234,6 +1475,25 @@ namespace Maintra.Migrations
                     b.Navigation("ApplicationUser");
 
                     b.Navigation("Provider");
+                });
+
+            modelBuilder.Entity("Maintra.Models.UserFavoriteTechnician", b =>
+                {
+                    b.HasOne("Maintra.Models.ApplicationUser", "ApplicationUser")
+                        .WithMany()
+                        .HasForeignKey("ApplicationUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Maintra.Models.Technician", "Technician")
+                        .WithMany()
+                        .HasForeignKey("TechnicianId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApplicationUser");
+
+                    b.Navigation("Technician");
                 });
 
             modelBuilder.Entity("Maintra.Models.UserProfile", b =>
@@ -1311,6 +1571,14 @@ namespace Maintra.Migrations
                     b.Navigation("Review");
 
                     b.Navigation("Transaction");
+                });
+
+            modelBuilder.Entity("Maintra.Models.Technician", b =>
+                {
+                    b.Navigation("Reviews");
+
+                    b.Navigation("TechnicianProfile")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

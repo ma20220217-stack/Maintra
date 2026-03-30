@@ -54,11 +54,11 @@
                                     {
                                         <p class="text-muted small mb-2">@item.CoverageArea.Description</p>
                                     }
-                                    @if (!string.IsNullOrEmpty(item.Notes))
+                                    @if (!string.IsNullOrEmpty(item.Description))
                                     {
                                         <p class="card-text mt-2">
                                             <small class="text-muted">
-                                                <i class="fas fa-info-circle"></i> @item.Notes
+                                                <i class="fas fa-info-circle"></i> @item.Description
                                             </small>
                                         </p>
                                     }

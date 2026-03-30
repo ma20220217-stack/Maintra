@@ -100,6 +100,29 @@ namespace Maintra.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Technician",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Docs = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Rating = table.Column<double>(type: "float", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Logo = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Website = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ContactEmail = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ContactPhone = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Status = table.Column<bool>(type: "bit", nullable: false),
+                    ApplicationUserId = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Technician", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "AspNetRoleClaims",
                 columns: table => new
                 {
@@ -117,7 +140,7 @@ namespace Maintra.Migrations
                         column: x => x.RoleId,
                         principalTable: "AspNetRoles",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -139,45 +162,7 @@ namespace Maintra.Migrations
                         column: x => x.LocationId,
                         principalTable: "Location",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "AspNetUsers",
-                columns: table => new
-                {
-                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    City = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ProviderId = table.Column<int>(type: "int", nullable: true),
-                    ProviderId1 = table.Column<int>(type: "int", nullable: false),
-                    UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    NormalizedEmail = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
-                    EmailConfirmed = table.Column<bool>(type: "bit", nullable: false),
-                    PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SecurityStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    PhoneNumberConfirmed = table.Column<bool>(type: "bit", nullable: false),
-                    TwoFactorEnabled = table.Column<bool>(type: "bit", nullable: false),
-                    LockoutEnd = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
-                    LockoutEnabled = table.Column<bool>(type: "bit", nullable: false),
-                    AccessFailedCount = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_AspNetUsers", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_AspNetUsers_provider_ProviderId1",
-                        column: x => x.ProviderId1,
-                        principalTable: "provider",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -188,7 +173,7 @@ namespace Maintra.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ProviderId = table.Column<int>(type: "int", nullable: false),
                     AreaId = table.Column<int>(type: "int", nullable: false),
-                    Notes = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
+                    Description = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
@@ -199,13 +184,13 @@ namespace Maintra.Migrations
                         column: x => x.AreaId,
                         principalTable: "CoverageArea",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_ProviderCoverageArea_provider_ProviderId",
                         column: x => x.ProviderId,
                         principalTable: "provider",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -227,7 +212,7 @@ namespace Maintra.Migrations
                         column: x => x.ProviderId,
                         principalTable: "provider",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -250,7 +235,7 @@ namespace Maintra.Migrations
                         column: x => x.ProviderId,
                         principalTable: "provider",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -276,7 +261,7 @@ namespace Maintra.Migrations
                         column: x => x.ProviderId,
                         principalTable: "provider",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -287,7 +272,7 @@ namespace Maintra.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ProviderId = table.Column<int>(type: "int", nullable: false),
                     ServiceId = table.Column<int>(type: "int", nullable: false),
-                    Notes = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
+                    Description = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
@@ -298,13 +283,13 @@ namespace Maintra.Migrations
                         column: x => x.ServiceId,
                         principalTable: "Service",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_ProviderService_provider_ProviderId",
                         column: x => x.ProviderId,
                         principalTable: "provider",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -326,13 +311,184 @@ namespace Maintra.Migrations
                         column: x => x.serviceId,
                         principalTable: "Service",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_ProviderTechnician_provider_ProviderId",
                         column: x => x.ProviderId,
                         principalTable: "provider",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "AspNetUsers",
+                columns: table => new
+                {
+                    Id = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    FullName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    UserRole = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    City = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ProviderId = table.Column<int>(type: "int", nullable: true),
+                    ProviderId1 = table.Column<int>(type: "int", nullable: true),
+                    TechnicianId = table.Column<int>(type: "int", nullable: true),
+                    UserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    NormalizedUserName = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    Email = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    NormalizedEmail = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: true),
+                    EmailConfirmed = table.Column<bool>(type: "bit", nullable: false),
+                    PasswordHash = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    SecurityStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ConcurrencyStamp = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    PhoneNumberConfirmed = table.Column<bool>(type: "bit", nullable: false),
+                    TwoFactorEnabled = table.Column<bool>(type: "bit", nullable: false),
+                    LockoutEnd = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true),
+                    LockoutEnabled = table.Column<bool>(type: "bit", nullable: false),
+                    AccessFailedCount = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_AspNetUsers", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_AspNetUsers_Technician_TechnicianId",
+                        column: x => x.TechnicianId,
+                        principalTable: "Technician",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_AspNetUsers_provider_ProviderId1",
+                        column: x => x.ProviderId1,
+                        principalTable: "provider",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TechnicianCoverageArea",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TechnicianId = table.Column<int>(type: "int", nullable: false),
+                    AreaId = table.Column<int>(type: "int", nullable: false),
+                    Notes = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TechnicianCoverageArea", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_TechnicianCoverageArea_CoverageArea_AreaId",
+                        column: x => x.AreaId,
+                        principalTable: "CoverageArea",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_TechnicianCoverageArea_Technician_TechnicianId",
+                        column: x => x.TechnicianId,
+                        principalTable: "Technician",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TechnicianGallery",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TechnicianId = table.Column<int>(type: "int", nullable: false),
+                    ImageUrl = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
+                    UploadedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TechnicianGallery", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_TechnicianGallery_Technician_TechnicianId",
+                        column: x => x.TechnicianId,
+                        principalTable: "Technician",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TechnicianProfile",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TechnicianId = table.Column<int>(type: "int", nullable: false),
+                    About = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
+                    WorkingHours = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TechnicianProfile", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_TechnicianProfile_Technician_TechnicianId",
+                        column: x => x.TechnicianId,
+                        principalTable: "Technician",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TechnicianService",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TechnicianId = table.Column<int>(type: "int", nullable: false),
+                    ServiceId = table.Column<int>(type: "int", nullable: false),
+                    Notes = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TechnicianService", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_TechnicianService_Service_ServiceId",
+                        column: x => x.ServiceId,
+                        principalTable: "Service",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_TechnicianService_Technician_TechnicianId",
+                        column: x => x.TechnicianId,
+                        principalTable: "Technician",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TechnicianSocialLink",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TechnicianId = table.Column<int>(type: "int", nullable: false),
+                    PlatformName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ProfileUrl = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    IconUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false),
+                    Notes = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TechnicianSocialLink", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_TechnicianSocialLink_Technician_TechnicianId",
+                        column: x => x.TechnicianId,
+                        principalTable: "Technician",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -354,7 +510,7 @@ namespace Maintra.Migrations
                         column: x => x.ApplicationUserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -375,7 +531,7 @@ namespace Maintra.Migrations
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -395,7 +551,7 @@ namespace Maintra.Migrations
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -413,13 +569,13 @@ namespace Maintra.Migrations
                         column: x => x.RoleId,
                         principalTable: "AspNetRoles",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_AspNetUserRoles_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -439,7 +595,7 @@ namespace Maintra.Migrations
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -456,7 +612,8 @@ namespace Maintra.Migrations
                     AssignedProviderId = table.Column<int>(type: "int", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Photo = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ApplicationUserId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    ApplicationUserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    AssignedproviderIdId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -466,54 +623,24 @@ namespace Maintra.Migrations
                         column: x => x.ApplicationUserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Request_Location_LocationId",
                         column: x => x.LocationId,
                         principalTable: "Location",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Request_Service_ServiceId",
                         column: x => x.ServiceId,
                         principalTable: "Service",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Request_provider_AssignedProviderId",
-                        column: x => x.AssignedProviderId,
+                        name: "FK_Request_provider_AssignedproviderIdId",
+                        column: x => x.AssignedproviderIdId,
                         principalTable: "provider",
                         principalColumn: "Id");
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Technician",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    ServicId = table.Column<int>(type: "int", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    NationalId = table.Column<string>(type: "nvarchar(14)", maxLength: 14, nullable: false),
-                    NationalIdCardPath = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    serviceId = table.Column<int>(type: "int", nullable: false),
-                    ApplicationUserId = table.Column<string>(type: "nvarchar(450)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Technician", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Technician_AspNetUsers_ApplicationUserId",
-                        column: x => x.ApplicationUserId,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Technician_Service_serviceId",
-                        column: x => x.serviceId,
-                        principalTable: "Service",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -535,13 +662,40 @@ namespace Maintra.Migrations
                         column: x => x.ApplicationUserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_userFavoriteProvider_provider_ProviderId",
                         column: x => x.ProviderId,
                         principalTable: "provider",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "userFavoriteTechnician",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ApplicationUserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    TechnicianId = table.Column<int>(type: "int", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_userFavoriteTechnician", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_userFavoriteTechnician_AspNetUsers_ApplicationUserId",
+                        column: x => x.ApplicationUserId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_userFavoriteTechnician_Technician_TechnicianId",
+                        column: x => x.TechnicianId,
+                        principalTable: "Technician",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -565,7 +719,7 @@ namespace Maintra.Migrations
                         column: x => x.ApplicationUserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -577,6 +731,7 @@ namespace Maintra.Migrations
                     RequestId = table.Column<int>(type: "int", nullable: false),
                     quoteStatuse = table.Column<int>(type: "int", nullable: false),
                     ProviderId = table.Column<int>(type: "int", nullable: false),
+                    TechnicianId = table.Column<int>(type: "int", nullable: false),
                     Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     Eta = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
@@ -588,13 +743,19 @@ namespace Maintra.Migrations
                         column: x => x.RequestId,
                         principalTable: "Request",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Quote_Technician_TechnicianId",
+                        column: x => x.TechnicianId,
+                        principalTable: "Technician",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Quote_provider_ProviderId",
                         column: x => x.ProviderId,
                         principalTable: "provider",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -606,6 +767,7 @@ namespace Maintra.Migrations
                     RequestId = table.Column<int>(type: "int", nullable: false),
                     UserId = table.Column<int>(type: "int", nullable: false),
                     ProviderId = table.Column<int>(type: "int", nullable: false),
+                    TechnicianId = table.Column<int>(type: "int", nullable: false),
                     Rating = table.Column<int>(type: "int", nullable: false),
                     Comment = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -619,11 +781,17 @@ namespace Maintra.Migrations
                         column: x => x.applicationUserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Review_Request_RequestId",
                         column: x => x.RequestId,
                         principalTable: "Request",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Review_Technician_TechnicianId",
+                        column: x => x.TechnicianId,
+                        principalTable: "Technician",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
@@ -654,7 +822,7 @@ namespace Maintra.Migrations
                         column: x => x.RequestId,
                         principalTable: "Request",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.InsertData(
@@ -664,22 +832,6 @@ namespace Maintra.Migrations
                 {
                     { "admin-role-id-002", "static-stamp-admin-456", "Admin", "ADMIN" },
                     { "tech-role-id-001", "static-stamp-technician-123", "Technician", "TECHNICIAN" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Service",
-                columns: new[] { "Id", "Description", "Name", "Status" },
-                values: new object[,]
-                {
-                    { 1, null, "HVAC & Air Conditioning", false },
-                    { 2, null, "Electrical Services", false },
-                    { 3, null, "Plumbing & Water Systems", false },
-                    { 4, null, "Cleaning Services", false },
-                    { 5, null, "Painting & Decoration", false },
-                    { 6, null, "Carpentry & Woodwork", false },
-                    { 7, null, "Security Systems", false },
-                    { 8, null, "Landscaping & Gardens", false },
-                    { 9, null, "General Maintenance", false }
                 });
 
             migrationBuilder.CreateIndex(
@@ -723,6 +875,11 @@ namespace Maintra.Migrations
                 name: "IX_AspNetUsers_ProviderId1",
                 table: "AspNetUsers",
                 column: "ProviderId1");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_AspNetUsers_TechnicianId",
+                table: "AspNetUsers",
+                column: "TechnicianId");
 
             migrationBuilder.CreateIndex(
                 name: "UserNameIndex",
@@ -788,14 +945,19 @@ namespace Maintra.Migrations
                 column: "RequestId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Quote_TechnicianId",
+                table: "Quote",
+                column: "TechnicianId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Request_ApplicationUserId",
                 table: "Request",
                 column: "ApplicationUserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Request_AssignedProviderId",
+                name: "IX_Request_AssignedproviderIdId",
                 table: "Request",
-                column: "AssignedProviderId");
+                column: "AssignedproviderIdId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Request_LocationId",
@@ -824,14 +986,45 @@ namespace Maintra.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_Technician_ApplicationUserId",
-                table: "Technician",
-                column: "ApplicationUserId");
+                name: "IX_Review_TechnicianId",
+                table: "Review",
+                column: "TechnicianId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Technician_serviceId",
-                table: "Technician",
-                column: "serviceId");
+                name: "IX_TechnicianCoverageArea_AreaId",
+                table: "TechnicianCoverageArea",
+                column: "AreaId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TechnicianCoverageArea_TechnicianId",
+                table: "TechnicianCoverageArea",
+                column: "TechnicianId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TechnicianGallery_TechnicianId",
+                table: "TechnicianGallery",
+                column: "TechnicianId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TechnicianProfile_TechnicianId",
+                table: "TechnicianProfile",
+                column: "TechnicianId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TechnicianService_ServiceId",
+                table: "TechnicianService",
+                column: "ServiceId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TechnicianService_TechnicianId",
+                table: "TechnicianService",
+                column: "TechnicianId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_TechnicianSocialLink_TechnicianId",
+                table: "TechnicianSocialLink",
+                column: "TechnicianId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Transaction_RequestId",
@@ -853,6 +1046,16 @@ namespace Maintra.Migrations
                 name: "IX_userFavoriteProvider_ProviderId",
                 table: "userFavoriteProvider",
                 column: "ProviderId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_userFavoriteTechnician_ApplicationUserId",
+                table: "userFavoriteTechnician",
+                column: "ApplicationUserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_userFavoriteTechnician_TechnicianId",
+                table: "userFavoriteTechnician",
+                column: "TechnicianId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_userProfile_ApplicationUserId",
@@ -906,7 +1109,19 @@ namespace Maintra.Migrations
                 name: "Review");
 
             migrationBuilder.DropTable(
-                name: "Technician");
+                name: "TechnicianCoverageArea");
+
+            migrationBuilder.DropTable(
+                name: "TechnicianGallery");
+
+            migrationBuilder.DropTable(
+                name: "TechnicianProfile");
+
+            migrationBuilder.DropTable(
+                name: "TechnicianService");
+
+            migrationBuilder.DropTable(
+                name: "TechnicianSocialLink");
 
             migrationBuilder.DropTable(
                 name: "Transaction");
@@ -916,6 +1131,9 @@ namespace Maintra.Migrations
 
             migrationBuilder.DropTable(
                 name: "userFavoriteProvider");
+
+            migrationBuilder.DropTable(
+                name: "userFavoriteTechnician");
 
             migrationBuilder.DropTable(
                 name: "userProfile");
@@ -937,6 +1155,9 @@ namespace Maintra.Migrations
 
             migrationBuilder.DropTable(
                 name: "Service");
+
+            migrationBuilder.DropTable(
+                name: "Technician");
 
             migrationBuilder.DropTable(
                 name: "provider");

@@ -113,8 +113,23 @@ namespace Maintra.Areas.Identity.Controllers
             user.ProviderId = provider.Id;
             await _userManager.UpdateAsync(user);
 
+            if (vm.SelectedServiceIds != null && vm.SelectedServiceIds.Any())
+            {
+                foreach (var serviceId in vm.SelectedServiceIds)
+                {
+                    var providerService = new ProviderService
+                    {
+                        ProviderId = provider.Id,
+                        ServiceId = serviceId,
+                        CreatedAt = DateTime.UtcNow
+                    };
+                    await _ProviderServiceRepository.AddAsync(providerService);
+                }
+                await _ProviderServiceRepository.CommitAsync();
+            }
+
             return RedirectToAction("Login");
-        }
+        }                     
 
         // Login 
         [AllowAnonymous]
@@ -233,8 +248,11 @@ namespace Maintra.Areas.Identity.Controllers
         [Authorize(Roles = "Provider,Admin")]
         public async Task<IActionResult> Dashboard(int id)
         {
-            var Provider = await _ProviderRepository.GetOneAsync(c => c.Id == id, includes: new Expression<Func<Maintra.Models.Provider, object>>[] { c => c.ProviderProfile });
-            if (Provider == null) return NotFound();
+            var Provider = await _ProviderRepository.GetOneAsync(c => c.Id == id,
+                includes: new Expression<Func<Maintra.Models.Provider, object>>[] { c => c.ProviderProfile });
+            if (Provider == null)
+                
+                return NotFound();
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var user = await _userManager.FindByIdAsync(userId);
@@ -246,6 +264,8 @@ namespace Maintra.Areas.Identity.Controllers
         }
 
         // EditProvider 
+
+        [HttpGet]
         [Authorize(Roles = "Provider,Admin")]
         public async Task<IActionResult> Edit(int id)
         {
@@ -405,7 +425,7 @@ namespace Maintra.Areas.Identity.Controllers
         {
             return RedirectToAction("Edit", "ProviderService", new { area = "Provider", id });
         }
-
+        
         [Authorize(Roles = "Provider,Admin")]
         public IActionResult DeleteService(int id)
         {
@@ -452,7 +472,8 @@ namespace Maintra.Areas.Identity.Controllers
             if (user?.ProviderId != provider.Id && !User.IsInRole("Admin"))
                 return Forbid();
 
-            var gallery = await _ProviderGalleryRepository.GetAsync(g => g.ProviderId == ProviderId);
+            var gallery = await _ProviderGalleryRepository.GetAsync
+                (g => g.ProviderId == ProviderId);
 
             ViewBag.ProviderId = ProviderId;
             ViewBag.ProviderName = provider.Name;
@@ -542,7 +563,8 @@ namespace Maintra.Areas.Identity.Controllers
             if (user?.ProviderId != provider.Id && !User.IsInRole("Admin"))
                 return Forbid();
 
-            var socialLinks = await _ProviderSocialLinkRepository.GetAsync(sl => sl.ProviderId == ProviderId);
+            var socialLinks = await _ProviderSocialLinkRepository.GetAsync
+                (sl => sl.ProviderId == ProviderId);
 
             ViewBag.ProviderId = ProviderId;
             ViewBag.ProviderName = provider.Name;

@@ -285,7 +285,7 @@ namespace Maintra.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Notes")
+                    b.Property<string>("Description")
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
@@ -375,7 +375,7 @@ namespace Maintra.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Notes")
+                    b.Property<string>("Description")
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
@@ -519,6 +519,9 @@ namespace Maintra.Migrations
                     b.Property<int?>("AssignedProviderId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("AssignedproviderIdId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -545,7 +548,7 @@ namespace Maintra.Migrations
 
                     b.HasIndex("ApplicationUserId");
 
-                    b.HasIndex("AssignedProviderId");
+                    b.HasIndex("AssignedproviderIdId");
 
                     b.HasIndex("LocationId");
 
@@ -625,62 +628,6 @@ namespace Maintra.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Service");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "HVAC & Air Conditioning",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Electrical Services",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "Plumbing & Water Systems",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Name = "Cleaning Services",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Name = "Painting & Decoration",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Name = "Carpentry & Woodwork",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Name = "Security Systems",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 8,
-                            Name = "Landscaping & Gardens",
-                            Status = false
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Name = "General Maintenance",
-                            Status = false
-                        });
                 });
 
             modelBuilder.Entity("Maintra.Models.Technician", b =>
@@ -1355,9 +1302,9 @@ namespace Maintra.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Maintra.Models.Provider", "AssignedProvider")
+                    b.HasOne("Maintra.Models.Provider", "AssignedproviderId")
                         .WithMany()
-                        .HasForeignKey("AssignedProviderId");
+                        .HasForeignKey("AssignedproviderIdId");
 
                     b.HasOne("Maintra.Models.Location", "Location")
                         .WithMany()
@@ -1373,7 +1320,7 @@ namespace Maintra.Migrations
 
                     b.Navigation("ApplicationUser");
 
-                    b.Navigation("AssignedProvider");
+                    b.Navigation("AssignedproviderId");
 
                     b.Navigation("Location");
 

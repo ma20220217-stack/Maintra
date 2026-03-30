@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.DotNet.Scaffolding.Shared;
 using System.Linq.Expressions;
 using System.Security.Claims;
 using System.Text.Json;
@@ -112,6 +113,22 @@ namespace Maintra.Areas.Identity.Controllers
 
             user.TechnicianId = technician.Id;
             await _userManager.UpdateAsync(user);
+
+
+            if (vm.SelectedServiceIds != null && vm.SelectedServiceIds.Any())
+            {
+                foreach (var serviceId in vm.SelectedServiceIds)
+                {
+                    var technicianService = new TechnicianService
+                    {
+                        TechnicianId = technician.Id,
+                        ServiceId = serviceId,
+                        CreatedAt = DateTime.UtcNow
+                    };
+                    await _TechnicianServiceRepository.AddAsync(technicianService);
+                }
+                await _TechnicianServiceRepository.CommitAsync();
+            }
 
             return RedirectToAction("Login");
         }

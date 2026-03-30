@@ -72,18 +72,6 @@ namespace Maintra.DataAccess
             }
         );
 
-            modelBuilder.Entity<Service>().HasData(
-        new Service { Id = 1, Name = "HVAC & Air Conditioning" },
-        new Service { Id = 2, Name = "Electrical Services" },
-        new Service { Id = 3, Name = "Plumbing & Water Systems" },
-        new Service { Id = 4, Name = "Cleaning Services" },
-        new Service { Id = 5, Name = "Painting & Decoration" },
-        new Service { Id = 6, Name = "Carpentry & Woodwork" },
-        new Service { Id = 7, Name = "Security Systems" },
-        new Service { Id = 8, Name = "Landscaping & Gardens" },
-        new Service { Id = 9, Name = "General Maintenance" }
-    );
-
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
         
         
