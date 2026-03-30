@@ -140,47 +140,6 @@ namespace Maintra.Areas.Identity.Controllers
             return RedirectToAction("Login");
         }
 
-        //[HttpGet]
-        //public IActionResult Login()
-        //{
-        //    return View();
-        //}
-
-
-        //[HttpPost]
-        //public async Task<IActionResult> Login(LoginVM loginVM)
-        //{
-        //    if (!ModelState.IsValid)
-        //        return View(loginVM);
-
-        //    // user is variable for compare in database
-        //    var user = await _userManager.FindByNameAsync(loginVM.UserNameOREmail) ?? await _userManager.FindByEmailAsync(loginVM.UserNameOREmail);
-
-        //    if (user is null)
-        //    {
-        //        ModelState.AddModelError(string.Empty, "Invalid User Name / Email OR Password");
-        //        return View(loginVM);
-        //    }
-
-
-        //    var result = await _signInManager.PasswordSignInAsync(user, loginVM.Password, loginVM.RememberMe, lockoutOnFailure: true);
-
-        //    if (!result.Succeeded)
-        //    {
-        //        if (result.IsLockedOut)
-        //            ModelState.AddModelError(string.Empty, "Too many attemps, try again after 5 min");
-        //        else
-        //            ModelState.AddModelError(string.Empty, "Invalid User Name / Email OR Password");
-
-        //        return View(loginVM);
-        //    }
-
-        //    return RedirectToAction("Index", "Home", new { area = "Customer" });
-
-        //}
-
-
-
         [HttpGet]
         public IActionResult ForgetPassword()
         {
