@@ -4,10 +4,6 @@
 
 <div class="container">
 
-    @section Scripts{
-        <partial name="_NotificationPartial" />
-    }
-
     <div class="card">
         <h5 class="card-header">Technician Coverage Areas</h5>
 
@@ -29,12 +25,15 @@
                     {
                         <tr>
                             <th scope="row">@item.Id</th>
-                            <td>@item.CoverageArea.Name</td>
+                            <td>@item.CoverageArea?.Name</td>
                             <td>@item.CreatedAt</td>
-
                             <td>
                                 <a href="/Technician/TechnicianCoverageArea/Edit/@item.Id" type="button" class="btn btn-warning">Edit</a>
-                                <a href="/Technician/TechnicianCoverageArea/Delete/@item.Id" type="button" class="btn btn-danger btn-delete">Delete</a>
+
+                                <a href="javascript:void(0);"
+                                   onclick="confirmDelete(@item.Id, '@item.CoverageArea?.Name')"
+                                   type="button"
+                                   class="btn btn-danger">Delete</a>
                             </td>
                         </tr>
                     }
@@ -43,3 +42,26 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_NotificationPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDelete(id, areaName) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: `You are about to delete "${areaName}". This action cannot be undone!`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = '/Technician/TechnicianCoverageArea/Delete/' + id;
+                }
+            });
+        }
+    </script>
+}
