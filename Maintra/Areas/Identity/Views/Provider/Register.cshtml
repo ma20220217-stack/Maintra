@@ -1,4 +1,5 @@
-﻿@model Maintra.ViewModels.ProviderMultiStepRegisterVM
+﻿
+@model Maintra.ViewModels.ProviderMultiStepRegisterVM
 
 @{
     ViewData["Title"] = "Register Provider";
@@ -385,6 +386,38 @@
             height: auto !important;
         }
 
+        /* Other Service Styles */
+        .other-service-container {
+            border: 2px solid #e9ecef;
+            border-radius: 16px;
+            padding: 1rem;
+            background-color: #fef9e6;
+            transition: all 0.3s ease;
+        }
+
+            .other-service-container:hover {
+                border-color: #696cff;
+                background-color: rgba(105, 108, 255, 0.02);
+            }
+
+        #otherServiceInput {
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #dee2e6;
+        }
+
+            #otherServiceInput input {
+                border-radius: 12px;
+                border: 2px solid #dee2e6;
+                padding: 12px 16px;
+                transition: all 0.3s ease;
+            }
+
+                #otherServiceInput input:focus {
+                    border-color: #696cff;
+                    box-shadow: 0 0 0 3px rgba(105, 108, 255, 0.1);
+                    outline: none;
+                }
     </style>
 </head>
 <body>
@@ -411,9 +444,9 @@
                             </a>
                         </div>
 
-
                         <h4 class="mb-2 text-center">Register Your Provider</h4>
                         <p class="text-muted mb-6 text-center" style="font-size: 1.1rem;">Join our network of facility management providers</p>
+
                         <div class="steps-container mb-5">
                             <div class="step-item active" id="step1Indicator">
                                 <div class="step-number">1</div>
@@ -436,11 +469,10 @@
                             </div>
                         </div>
 
-
                         <form asp-area="Identity" asp-action="Register" asp-controller="Provider" method="post" enctype="multipart/form-data" id="ProviderRegisterForm">
                             @Html.AntiForgeryToken()
 
-                            <!-- STEP 1: Provider INFO  -->
+                            <!-- STEP 1: Provider INFO -->
                             <div id="step1" class="step-content">
                                 <h5 class="d-flex align-items-center mb-4">
                                     <span class="badge bg-primary me-2" style="width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;">1</span>
@@ -528,7 +560,7 @@
                                 </div>
                             </div>
 
-                            <!-- STEP 2: SERVICES -->
+                            <!-- STEP 2: SERVICES with Other -->
                             <div id="step2" class="step-content" style="display: none;">
                                 <h5 class="d-flex align-items-center mb-4">
                                     <span class="badge bg-primary me-2" style="width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem;">2</span>
@@ -589,6 +621,19 @@
                                         <div class="service-checkbox">
                                             <input type="checkbox" name="SelectedServiceIds" value="9" id="service_9">
                                             <label for="service_9">General Maintenance</label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Other Service -->
+                                    <div class="col-md-12 mt-3">
+                                        <div class="other-service-container">
+                                            <div class="service-checkbox" id="otherServiceCheckbox">
+                                                <input type="checkbox" name="SelectedServiceIds" value="99" id="service_other">
+                                                <label for="service_other">Other (Specify)</label>
+                                            </div>
+                                            <div id="otherServiceInput" style="display: none; margin-top: 15px;">
+                                                <input type="text" class="form-control" id="OtherServiceName" name="OtherServiceName" placeholder="Please specify the service name...">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -727,7 +772,6 @@
                             </div>
                         </form>
 
-
                         <p class="mb-0 mt-6 text-center">
                             <span class="text-muted">Already registered?</span>
                             <a asp-action="Login" asp-controller="Provider" class="fw-bold text-primary ms-1">
@@ -797,7 +841,6 @@
         </div>
     </div>
 
-
     <script src="~/Identity/assets/vendor/libs/jquery/jquery.js"></script>
     <script src="~/Identity/assets/vendor/libs/popper/popper.js"></script>
     <script src="~/Identity/assets/vendor/js/bootstrap.js"></script>
@@ -808,6 +851,24 @@
     <script>
         let currentStep = 1;
         const totalSteps = 4;
+
+        function initializeOtherService() {
+            const otherCheckbox = document.getElementById('service_other');
+            const otherInputDiv = document.getElementById('otherServiceInput');
+            const otherInput = document.getElementById('OtherServiceName');
+
+            if (otherCheckbox) {
+                otherCheckbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        otherInputDiv.style.display = 'block';
+                        if (otherInput) otherInput.required = false;
+                    } else {
+                        otherInputDiv.style.display = 'none';
+                        if (otherInput) otherInput.value = '';
+                    }
+                });
+            }
+        }
 
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.doc-upload').forEach(uploadDiv => {
@@ -829,6 +890,8 @@
                     }
                 });
             });
+
+            initializeOtherService();
         });
 
         function togglePassword(inputId, element) {
@@ -881,10 +944,40 @@
 
         function validateStep2() {
             const selectedServices = document.querySelectorAll('input[name="SelectedServiceIds"]:checked');
+            const otherCheckbox = document.getElementById('service_other');
+            const otherInput = document.getElementById('OtherServiceName');
+
+            let hasOther = false;
+
+            selectedServices.forEach(checkbox => {
+                if (checkbox.value === '99') {
+                    hasOther = true;
+                }
+            });
+
             if (selectedServices.length === 0) {
                 alert('Please select at least one service');
                 return;
             }
+
+            if (hasOther && !otherInput.value.trim()) {
+                alert('Please specify the service name for "Other"');
+                otherInput.focus();
+                return;
+            }
+
+            if (hasOther && otherInput.value.trim()) {
+                let otherServiceHidden = document.getElementById('OtherServiceCustomName');
+                if (!otherServiceHidden) {
+                    otherServiceHidden = document.createElement('input');
+                    otherServiceHidden.type = 'hidden';
+                    otherServiceHidden.name = 'OtherServiceCustomName';
+                    otherServiceHidden.id = 'OtherServiceCustomName';
+                    document.getElementById('ProviderRegisterForm').appendChild(otherServiceHidden);
+                }
+                otherServiceHidden.value = otherInput.value.trim();
+            }
+
             nextStep();
         }
 
@@ -916,9 +1009,7 @@
             }
         }
 
-       
-
-                document.getElementById('ProviderRegisterForm')?.addEventListener('submit', async function(e) {
+        document.getElementById('ProviderRegisterForm')?.addEventListener('submit', async function(e) {
             e.preventDefault();
 
             let formData = new FormData(this);
@@ -934,25 +1025,21 @@
                 });
 
                 if (response.ok || response.redirected) {
-
                     document.querySelector('.card').style.display = 'none';
                     document.getElementById('registrationSuccess').style.display = 'block';
-              
+
                     setTimeout(() => {
-                window.scrollTo(0, 0);
-                document.documentElement.scrollTop = 0;
-                document.body.scrollTop = 0;
-                const wrapper = document.querySelector('.authentication-wrapper');
-                if (wrapper) {
-                    wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            }, 100);
-                    
+                        window.scrollTo(0, 0);
+                        document.documentElement.scrollTop = 0;
+                        document.body.scrollTop = 0;
+                        const wrapper = document.querySelector('.authentication-wrapper');
+                        if (wrapper) {
+                            wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }, 100);
                 } else {
-                 
                     let errorMsg = await response.text();
                     alert("The controller is refusing to register because of these fields.:\n" + errorMsg);
-
                     submitBtn.innerHTML = originalText;
                     submitBtn.disabled = false;
                 }
@@ -962,7 +1049,6 @@
                 submitBtn.disabled = false;
             }
         });
-
     </script>
 </body>
 </html>

@@ -384,6 +384,39 @@
             min-height: auto !important;
             height: auto !important;
         }
+
+        /* Other Service Styles */
+        .other-service-container {
+            border: 2px solid #e9ecef;
+            border-radius: 16px;
+            padding: 1rem;
+            background-color: #fef9e6;
+            transition: all 0.3s ease;
+        }
+
+            .other-service-container:hover {
+                border-color: #696cff;
+                background-color: rgba(105, 108, 255, 0.02);
+            }
+
+        #otherServiceInput {
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #dee2e6;
+        }
+
+            #otherServiceInput input {
+                border-radius: 12px;
+                border: 2px solid #dee2e6;
+                padding: 12px 16px;
+                transition: all 0.3s ease;
+            }
+
+                #otherServiceInput input:focus {
+                    border-color: #696cff;
+                    box-shadow: 0 0 0 3px rgba(105, 108, 255, 0.1);
+                    outline: none;
+                }
     </style>
 </head>
 <body>
@@ -576,6 +609,17 @@
                                         <div class="service-checkbox">
                                             <input type="checkbox" name="SelectedServiceIds" value="9" id="service_9">
                                             <label for="service_9">General Maintenance</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 mt-3">
+                                        <div class="other-service-container">
+                                            <div class="service-checkbox" id="otherServiceCheckbox">
+                                                <input type="checkbox" name="SelectedServiceIds" value="other" id="service_other">
+                                                <label for="service_other">Other (Specify)</label>
+                                            </div>
+                                            <div id="otherServiceInput" style="display: none; margin-top: 15px;">
+                                                <input type="text" class="form-control" id="OtherServiceName" name="OtherServiceName" placeholder="Please specify the service name...">
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -786,6 +830,25 @@
         const totalSteps = 4;
 
         document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function() {
+            const otherCheckbox = document.getElementById('service_other');
+            const otherInputDiv = document.getElementById('otherServiceInput');
+            const otherInput = document.getElementById('OtherServiceName');
+
+            if (otherCheckbox) {
+                otherCheckbox.addEventListener('change', function() {
+                    if (this.checked) {
+                        otherInputDiv.style.display = 'block';
+                        otherInput.required = true;
+                        otherInput.focus();
+                    } else {
+                        otherInputDiv.style.display = 'none';
+                        otherInput.required = false;
+                        otherInput.value = '';
+                    }
+                });
+            }
+        });
             document.querySelectorAll('.doc-upload').forEach(uploadDiv => {
                 uploadDiv.addEventListener('click', function() {
                     const fileInput = this.querySelector('input[type="file"]');

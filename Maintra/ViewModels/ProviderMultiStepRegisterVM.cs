@@ -56,6 +56,11 @@ namespace Maintra.ViewModels
         [Display(Name = "Selected Services")]
         public List<int> SelectedServiceIds { get; set; } = new();
 
+        [Display(Name = "Selected CoverageAreas")]
+        public List<int> SelectedCoverageAreaIds { get; set; } = new List<int>();
+
+        public string OtherServiceName { get; set; } 
+
         [Required(ErrorMessage = "Please select a subscription plan")]
         [Display(Name = "Subscription Plan")]
         public string SubscriptionPlan { get; set; }

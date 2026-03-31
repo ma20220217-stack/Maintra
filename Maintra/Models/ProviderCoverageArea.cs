@@ -18,10 +18,13 @@ namespace Maintra.Models
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+        public int CoverageAreaId { get; set; }
+
         public Provider Provider { get; set; } = null!;
 
         [ForeignKey("AreaId")]
         public CoverageArea CoverageArea { get; set; } = null!;
+
     }
 
 }

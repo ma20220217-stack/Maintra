@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.DotNet.Scaffolding.Shared;
 using System.Linq.Expressions;
 using System.Security.Claims;
 using System.Text.Json;
@@ -57,18 +58,50 @@ namespace Maintra.Areas.Identity.Controllers
             _emailSender = emailSender;
         }
 
-        // Register
-
         [AllowAnonymous]
-        public IActionResult Register()
+        public async Task<IActionResult> Register()
         {
-            return View(new ProviderMultiStepRegisterVM());
-        }
+            var vm = new ProviderMultiStepRegisterVM();
 
+            var coverageAreas = await _coverageAreaRepository.GetAsync();
+            ViewBag.CoverageAreas = coverageAreas;
+
+            System.Diagnostics.Debug.WriteLine($"=== Coverage Areas Debug ===");
+            System.Diagnostics.Debug.WriteLine($"Total areas found: {coverageAreas?.Count() ?? 0}");
+
+            if (coverageAreas != null && coverageAreas.Any())
+            {
+                foreach (var area in coverageAreas)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Area: Id={area.Id}, Name={area.Name}");
+                }
+            }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine("WARNING: No coverage areas found in database!");
+            }
+
+            return View(vm);
+        }
+       
         [HttpPost]
         [AllowAnonymous]
-        public async Task<IActionResult> Register(ProviderMultiStepRegisterVM vm)
+        public async Task<IActionResult> Register(ProviderMultiStepRegisterVM vm, string OtherServiceCustomName = null)
         {
+            bool isOtherSelected = vm.SelectedServiceIds != null && vm.SelectedServiceIds.Contains(99);
+
+            if (ModelState.ContainsKey("OtherServiceName"))
+            {
+                ModelState["OtherServiceName"].Errors.Clear();
+                ModelState["OtherServiceName"].ValidationState = Microsoft.AspNetCore.Mvc.ModelBinding.ModelValidationState.Valid;
+            }
+
+            if (!isOtherSelected)
+            {
+                OtherServiceCustomName = null;
+            }
+
+
             if (!ModelState.IsValid)
             {
                 var errors = string.Join(" \\n ",
@@ -113,9 +146,34 @@ namespace Maintra.Areas.Identity.Controllers
             user.ProviderId = provider.Id;
             await _userManager.UpdateAsync(user);
 
+            List<int> finalServiceIds = new List<int>();
+
             if (vm.SelectedServiceIds != null && vm.SelectedServiceIds.Any())
             {
                 foreach (var serviceId in vm.SelectedServiceIds)
+                {
+                    if (serviceId == 99 && !string.IsNullOrEmpty(OtherServiceCustomName))
+                    {
+                        var customService = new Service
+                        {
+                            Name = OtherServiceCustomName,
+                            Description = "Custom service added by provider",
+                            Status = true,
+                           
+                        };
+                        await _serviceRepository.AddAsync(customService);
+                        await _serviceRepository.CommitAsync();
+
+                        finalServiceIds.Add(customService.Id);
+                    }
+                    else if (serviceId != 99) 
+                    {
+                        finalServiceIds.Add(serviceId);
+                    }
+                }
+
+                // حفظ الخدمات في ProviderService
+                foreach (var serviceId in finalServiceIds)
                 {
                     var providerService = new ProviderService
                     {
@@ -129,8 +187,7 @@ namespace Maintra.Areas.Identity.Controllers
             }
 
             return RedirectToAction("Login");
-        }                     
-
+        }
         // Login 
         [AllowAnonymous]
         public IActionResult Login()
